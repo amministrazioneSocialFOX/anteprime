@@ -666,18 +666,18 @@ html{overflow-anchor:none} /* P 31: niente salti durante lo scorrimento */
 }
 
 /* P 34: «Aperto adesso» dal vivo (ora di Roma) */
-.aperto{display:inline-flex;align-items:center;gap:9px;margin-top:14px;padding:8px 16px 8px 13px;border-radius:999px;border:2px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;font:700 15px/1.2 var(--testi)}
-.aperto[hidden]{display:none}
-.aperto i{width:11px;height:11px;border-radius:50%;background:#9a9a9a;flex:none;font-style:normal}
-.aperto.si{border-color:rgba(46,204,113,.55)}
-.aperto.si i{background:#2ECC71;box-shadow:0 0 0 0 rgba(46,204,113,.6);animation:p34-batte 1.8s ease-out infinite}
-.aperto.quasi i{background:var(--giallo);box-shadow:none;animation:none}
-.aperto.no i{background:var(--fucsia)}
-.aperto em{font-style:normal;opacity:.75;font-weight:600}
+.ap-ora{display:inline-flex;align-items:center;gap:9px;margin-top:14px;padding:8px 16px 8px 13px;border-radius:999px;border:2px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;font:700 15px/1.2 var(--testi)}
+.ap-ora[hidden]{display:none}
+.ap-ora i{width:11px;height:11px;border-radius:50%;background:#9a9a9a;flex:none;font-style:normal}
+.ap-ora.si{border-color:rgba(46,204,113,.55)}
+.ap-ora.si i{background:#2ECC71;box-shadow:0 0 0 0 rgba(46,204,113,.6);animation:p34-batte 1.8s ease-out infinite}
+.ap-ora.quasi i{background:var(--giallo);box-shadow:none;animation:none}
+.ap-ora.no i{background:var(--fucsia)}
+.ap-ora em{font-style:normal;opacity:.75;font-weight:600}
 @keyframes p34-batte{70%{box-shadow:0 0 0 9px rgba(46,204,113,0)}100%{box-shadow:0 0 0 0 rgba(46,204,113,0)}}
-.hm-stelle .aperto{margin-top:10px}
-#dove-siamo .aperto{margin:18px 0 0}
-@media (prefers-reduced-motion:reduce){.aperto.si i{animation:none}}
+.hm-stelle .ap-ora{margin-top:10px}
+#dove-siamo .ap-ora{margin:18px 0 0}
+@media (prefers-reduced-motion:reduce){.ap-ora.si i{animation:none}}
 /* P 34: computer, effetti al passaggio del mouse */
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
   .rec{transition:transform .28s cubic-bezier(.3,1.5,.5,1),box-shadow .28s ease}
@@ -711,14 +711,17 @@ html{overflow-anchor:none} /* P 31: niente salti durante lo scorrimento */
 .saluto .t,.saluto p{position:relative;z-index:1}
 
 /* P 34 antilag: 1) le cose che girano stanno su un livello proprio (la scheda grafica le sposta senza ridisegnarle) */
-.hm-orbita,.hm-orbita img,.hm-orbita .o-tap,.l3d-raggi,.pannello .prodotto,.tocca{will-change:transform}
+.hm-orbita,.hm-orbita img,.hm-orbita .o-tap,.pannello .prodotto,.tocca{will-change:transform}
+/* i raggi della lattina restano DENTRO il riquadro (con will-change uscivano e giravano su tutta la pagina) */
+.l3d-palco{clip-path:inset(0 round 16px);isolation:isolate}
+.l3d-scheda{clip-path:inset(0 round 24px)}
 /* 2) tutto quello che non si vede è fermo; col 3D aperto è ferma tutta la pagina sotto */
 .dorme,.dorme *,.dorme::before,.dorme::after,.dorme *::before,.dorme *::after,html.l3d-su body > :not(#l3d),html.l3d-su body > :not(#l3d) *,html.l3d-su body > :not(#l3d)::before,html.l3d-su body > :not(#l3d)::after,html.l3d-su body > :not(#l3d) *::before,html.l3d-su body > :not(#l3d) *::after{animation-play-state:paused!important}
 /* 3) il pallino «Aperto» pulsa con un anello che cresce (niente ombra ridisegnata) */
-.aperto.si i{position:relative;animation:none!important;box-shadow:none!important}
-.aperto.si i::after{content:"";position:absolute;inset:0;border-radius:50%;background:#2ECC71;animation:p34-anello 1.8s ease-out infinite}
+.ap-ora.si i{position:relative;animation:none!important;box-shadow:none!important}
+.ap-ora.si i::after{content:"";position:absolute;inset:0;border-radius:50%;background:#2ECC71;animation:p34-anello 1.8s ease-out infinite}
 @keyframes p34-anello{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.6);opacity:0}}
-@media (prefers-reduced-motion:reduce){.aperto.si i::after{animation:none;opacity:0}}
+@media (prefers-reduced-motion:reduce){.ap-ora.si i::after{animation:none;opacity:0}}
 /* 4) al passaggio del mouse le lattine si muovono e basta (l'ombra animata pesava) */
 @media (hover:hover) and (pointer:fine){.lattina img{transition:transform .4s cubic-bezier(.3,1.7,.5,1)!important}.lattina:hover img{filter:none!important}}
 /* 5) la nonna con la birra non esce dal bordo fra 700 e 1099 px (tablet) */
@@ -751,14 +754,14 @@ html{overflow-anchor:none} /* P 31: niente salti durante lo scorrimento */
   <div class="hm-cta"><div class="btns">
       <a class="btn gi" href="https://wa.me/393314649083?text=Ciao%20Big%20Mama!%20Vorrei%20ordinare%E2%80%A6"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7a11.4 11.4 0 0 1-4.4-3.9c-.3-.5-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>Ordina su WhatsApp</a>
       <a class="btn bi" href="tel:+390432465191">Prenota un tavolo</a>
-    </div><div class="hm-stelle"><span class="stelle"><i aria-hidden="true">★★★★★</i> 4,6 su 5 · 341 recensioni Google</span><span class="aperto" data-aperto hidden><i aria-hidden="true"></i><span></span></span></div></div>
+    </div><div class="hm-stelle"><span class="stelle"><i aria-hidden="true">★★★★★</i> 4,6 su 5 · 341 recensioni Google</span><span class="ap-ora" data-aperto hidden><i aria-hidden="true"></i><span></span></span></div></div>
 </section>
 
 <section class="hero su-nero pattern"><div class="wrap">
   <div>
     <h1 style="margin:0"><img class="titolo" src="img/zitto-e-mangia-natalia.webp" alt="Zitto e mangia!" width="1600" height="750" fetchpriority="high"></h1>
     <p class="hero-frase"><b>Cucina a prova di nonna.</b> <span>Burger, pizze e crocchè da urlo.</span></p>
-    <span class="stelle"><i aria-hidden="true">★★★★★</i> 4,6 su 5 · 341 recensioni Google</span><br><span class="aperto" data-aperto hidden><i aria-hidden="true"></i><span></span></span>
+    <span class="stelle"><i aria-hidden="true">★★★★★</i> 4,6 su 5 · 341 recensioni Google</span><br><span class="ap-ora" data-aperto hidden><i aria-hidden="true"></i><span></span></span>
     <div class="btns">
       <a class="btn gi" href="https://wa.me/393314649083?text=Ciao%20Big%20Mama!%20Vorrei%20ordinare%E2%80%A6"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7a11.4 11.4 0 0 1-4.4-3.9c-.3-.5-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>Ordina su WhatsApp</a>
       <a class="btn bi" href="tel:+390432465191">Prenota un tavolo</a>
@@ -932,7 +935,7 @@ html{overflow-anchor:none} /* P 31: niente salti durante lo scorrimento */
   <div>
     <h2 id="t-fine" class="t">Basta scorrere. <span class="g">Ora si mangia.</span></h2>
     <div class="btns"><a class="btn gi" href="https://wa.me/393314649083?text=Ciao%20Big%20Mama!%20Vorrei%20ordinare%E2%80%A6">Ordina su WhatsApp</a><a class="btn bi" href="tel:+390432465191">Prenota un tavolo</a></div>
-    <span class="aperto" data-aperto hidden><i aria-hidden="true"></i><span></span></span>
+    <span class="ap-ora" data-aperto hidden><i aria-hidden="true"></i><span></span></span>
     <ul class="dove">
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg><span><b>Via Enrico Fermi 66</b><small>Feletto Umberto, Tavagnacco (UD)</small><small>Il parcheggio c'è.</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Big+Mama+Burger+Via+Enrico+Fermi+66+Feletto+Umberto" target="_blank" rel="noopener">Portami lì</a></span></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span><b>Da lunedì a sabato</b><small>Pranzo 12:00–14:30 · Cena 18:00–22:30</small></span></li>
@@ -1475,7 +1478,7 @@ var EVENTO={
     if(g===6)return ['no','Chiuso ora','<em> · riapre lunedì alle 12:00</em>'];
     return ['no','Chiuso ora','<em> · domani dalle 12:00</em>'];
   }
-  function agg(){var s=stato();els.forEach(function(e){e.className='aperto '+s[0];e.lastChild.innerHTML=s[1]+s[2];e.hidden=false;e.setAttribute('aria-label',(s[1]+s[2]).replace(/<[^>]+>/g,''));});}
+  function agg(){var s=stato();els.forEach(function(e){e.className='ap-ora '+s[0];e.lastChild.innerHTML=s[1]+s[2];e.hidden=false;e.setAttribute('aria-label',(s[1]+s[2]).replace(/<[^>]+>/g,''));});}
   agg();setInterval(agg,60000);
 })();
 </script>
