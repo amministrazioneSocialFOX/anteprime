@@ -975,7 +975,8 @@ var EVENTO={
     var im=document.getElementById(idImg),b=document.getElementById(idBtn),f=document.getElementById(idFum);
     if(!im||!b||!f)return;
     var ferma=im.getAttribute('src'),pronte={},chieste={},inCorso=false,quale=0,giro=0,t,tm;
-    function carica(k){if(fermo||chieste[k])return;chieste[k]=true;var m=new Image();m.onload=function(){pronte[k]=true};m.src=scene[k].src;}
+    var attesa=-1; /* P 33 C: se la scena non è ancora arrivata, parte appena arriva */
+    function carica(k){if(fermo||chieste[k])return;chieste[k]=true;var m=new Image();m.onload=function(){pronte[k]=true;if(attesa===k){attesa=-1;quale=k;b.click();}};m.src=scene[k].src;}
     if(subito){var tutte=function(){for(var q=0;q<scene.length;q++)carica(q)}; /* P 33 C: tutte le scene pronte, il primo tocco anima subito */ if(document.readyState==='complete')tutte();else window.addEventListener('load',tutte);}
     else if('IntersectionObserver' in window){
       var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){carica(0);io.disconnect();}})},{rootMargin:'600px'});
@@ -1000,7 +1001,7 @@ var EVENTO={
         if(sc.festa)setTimeout(function(){coriandoli(b.parentNode.parentNode)},sc.festa);
         clearTimeout(tm);tm=setTimeout(function(){inCorso=false;im.style.visibility='';if(sv.parentNode)sv.parentNode.removeChild(sv);if(sc.gira)b.parentNode.parentNode.classList.add('compila');},DURATA);
       }else{
-        if(fermo)quale++;
+        if(fermo)quale++;else attesa=k;
         b.classList.remove('salta');void b.offsetWidth;b.classList.add('salta');
       }
     });
