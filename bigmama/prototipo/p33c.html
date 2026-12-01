@@ -597,19 +597,19 @@ html{overflow-anchor:none} /* P 31: niente salti durante lo scorrimento */
   .hm-nonnaP{background:var(--nerissimo);color:#fff;padding-top:18px}
   .hm-nonnaP::before{content:"";position:absolute;left:50%;top:210px;width:220%;aspect-ratio:1;transform:translate(-50%,-50%);background:repeating-conic-gradient(#1f1f1f 0 9deg,transparent 9deg 18deg);border-radius:50%;animation:hm-gira 60s linear infinite}
   @keyframes hm-gira{to{transform:translate(-50%,-50%) rotate(360deg)}}
-  .hm-palco{position:relative;height:420px;z-index:2}
-  .hm-nonnaG{position:absolute;left:27%;top:70px;width:46%;height:auto;rotate:-4deg;filter:drop-shadow(6px 7px 0 var(--fucsia));z-index:2;animation:hm-entra .6s cubic-bezier(.2,.9,.3,1.3) both}
+  .hm-palco{position:relative;height:470px;z-index:2}
+  .hm-nonnaG{position:absolute;left:28%;top:105px;width:44%;height:auto;rotate:-4deg;filter:drop-shadow(6px 7px 0 var(--fucsia));z-index:3;animation:hm-entra .6s cubic-bezier(.2,.9,.3,1.3) both}
   .hm-nonnaP .hm-h1{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;justify-content:center}
-  .hm-nonnaP .hm-titolo{width:min(84%,320px);filter:drop-shadow(4px 5px 0 var(--fucsia))}
-  .hm-orbita{position:absolute;left:50%;top:190px;width:300px;height:300px;margin:-150px 0 0 -150px;animation:hm-gira2 22s linear infinite;z-index:1}
-  @keyframes hm-gira2{to{transform:rotate(360deg)}}
-  .hm-orbita img{position:absolute;width:96px;height:auto;filter:drop-shadow(4px 5px 0 var(--fucsia));animation:hm-contro 22s linear infinite}
-  @keyframes hm-contro{to{transform:rotate(-360deg)}}
-  .hm-orbita .o1{left:-6px;top:20px}.hm-orbita .o2{right:-10px;top:10px}
-  .hm-orbita .o3{left:2px;bottom:0}.hm-orbita .o4{right:22px;bottom:-6px;width:46px}
+  .hm-nonnaP .hm-titolo{width:min(80%,300px);filter:drop-shadow(4px 5px 0 var(--fucsia))}
+  .hm-orbita{position:absolute;left:50%;top:190px;width:330px;height:300px;margin:-150px 0 0 -165px;z-index:2}
+  .hm-orbita img{position:absolute;width:118px;height:auto;filter:drop-shadow(5px 6px 0 var(--fucsia));animation:hm-galleggia 4.6s ease-in-out infinite}
+  .hm-orbita .o1{left:-4px;top:-14px;width:132px;--r:-8deg}
+  .hm-orbita .o2{right:-6px;top:-6px;--r:9deg;animation-delay:-1.2s}
+  .hm-orbita .o3{left:-8px;bottom:22px;--r:7deg;animation-delay:-2.3s}
+  .hm-orbita .o4{right:-8px;bottom:28px;--r:-6deg;animation-delay:-3.4s}
   .hm-nonnaP .hm-frase{text-align:center}
-  .hm-nonnaP .nonna .fumetto{left:64%;bottom:84%}
-  .hm-nonnaP .nonna .tocca{left:62%;top:46%}
+  .hm-nonnaP .nonna .fumetto{left:50%;bottom:100%;transform-origin:left bottom}
+  .hm-nonnaP .nonna .tocca{left:22%;top:-9%}
   .hm-nonnaP .hm-frase b{color:var(--giallo)}
   .hm-nonnaP .hm-stelle{text-align:center}
 }
@@ -627,9 +627,10 @@ html{overflow-anchor:none} /* P 31: niente salti durante lo scorrimento */
 <section class="hm hm-nonnaP" aria-label="Big Mama">
   <div class="hm-palco">
     <div class="hm-orbita">
-      <img class="o1" src="img/cheese.png" alt="" width="640" height="640">
+      <img class="o1" src="img/big-mama-hd.png" alt="" width="1300" height="1275">
       <img class="o2" src="img/crocche-nonna.png" alt="" width="640" height="640">
       <img class="o3" src="img/dolce-star.png" alt="" width="640" height="640">
+      <img class="o4" src="img/cheese.png" alt="" width="640" height="640">
     </div>
     <div class="nonna hm-nonnaG"><button type="button" id="nonnaM-btn" aria-label="Tocca la nonna: a ogni tocco fa una scena diversa"><img id="nonnaM-img" src="img/nonna-ferma-hd.webp" alt="" width="1120" height="1494"></button><span class="fumetto" id="nonnaM-fumetto" role="status"></span><span class="tocca" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M9 11V5a1.6 1.6 0 0 1 3.2 0v5.2l4.3.9a2.4 2.4 0 0 1 1.9 2.7l-.6 4a3 3 0 0 1-3 2.6h-3.2a3 3 0 0 1-2.3-1.1L6 15.2a1.5 1.5 0 0 1 2.2-2l.8.8"/></svg>Toccami</span></div>
     <h1 class="hm-h1"><img class="hm-titolo" src="img/zitto-e-mangia-natalia.webp" alt="Zitto e mangia!" width="1600" height="750" fetchpriority="high"></h1>
