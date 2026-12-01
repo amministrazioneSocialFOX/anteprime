@@ -555,18 +555,14 @@ button.lattina:active img{transform:translateY(-4px) rotate(-3deg)}
 .nonna button{position:relative}
 .nonna button img.scena{position:absolute;left:0;top:0;width:100%;height:auto;opacity:0;pointer-events:none}
 .nonna button img.scena.on{opacity:1}
-/* ===== P 31 (01/12): sul telefono il primo schermo mostra subito titolo e frase, poi la foto (Ordina/Prenota restano nella barra in basso) ===== */
+/* ===== P 31 (01/12): sul telefono prima tutto il testo (titolo, frase, stelle, tasti, indirizzo), poi la foto ===== */
 @media (max-width:699px){
-  .hero{padding:22px 0 40px}
-  .hero .wrap{row-gap:0}
-  .hero .wrap > div:first-child{display:contents}
-  .hero .wrap > div:first-child > h1{order:1}
-  .hero .titolo{width:min(100%,300px);margin:0 0 10px}
-  .hero-frase{order:2;margin:0 0 20px;font-size:clamp(19px,5.2vw,23px)}
-  .hero .foto{order:3;margin:0 auto 52px}
-  .hero .stelle{order:4}
-  .hero .btns{order:5}
-  .hero .info-riga{order:6}
+  .hero{padding:24px 0 56px}
+  .hero .wrap{row-gap:36px}
+  .hero .wrap > div:first-child{order:1}
+  .hero .titolo{width:min(100%,330px);margin:0 0 12px}
+  .hero-frase{margin:0 0 16px}
+  .hero .foto{order:2;margin:0 auto}
 }
 </style>
 </head>
