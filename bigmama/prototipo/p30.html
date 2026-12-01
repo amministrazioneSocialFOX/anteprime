@@ -323,7 +323,7 @@ footer .avviso{margin-top:10px;font-size:12px;opacity:.75}
 .hero .nonna{z-index:3}
 .nonna button{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transform-origin:50% 92%;}
 .nonna button img{width:100%;height:auto}
-.nonna button:hover{animation:nonna-dondola .7s ease-in-out infinite}
+@media (hover:hover) and (pointer:fine){.nonna button:hover{animation:nonna-dondola .7s ease-in-out infinite}} /* P 30: sul telefono il dondolio restava acceso dopo il tocco */
 .nonna button.salta{animation:nonna-salta .6s cubic-bezier(.3,1.5,.5,1)}
 .nonna button:focus-visible{outline:3px solid var(--giallo);outline-offset:4px;border-radius:12px}
 @keyframes nonna-saluto{0%,84%,100%{transform:none}88%{transform:rotate(7deg)}92%{transform:rotate(-5deg)}96%{transform:rotate(4deg)}}
@@ -553,6 +553,9 @@ button.lattina:active img{transform:translateY(-4px) rotate(-3deg)}
   .gift .nonna-gift .fumetto{left:50%;bottom:78%;max-width:150px;font-size:16px}
   .gift .nonna-gift .tocca{left:56%;top:14%;font-size:14px;padding:6px 12px 6px 9px}
 }
+.nonna button{position:relative}
+.nonna button img.scena{position:absolute;left:0;top:0;width:100%;height:auto;opacity:0;pointer-events:none}
+.nonna button img.scena.on{opacity:1}
 </style>
 </head>
 <body>
@@ -848,9 +851,9 @@ var EVENTO={
    Le scene si caricano dopo il resto della pagina. Frasi e ordine si cambiano qui sotto. */
 (function(){
   var DURATA=5950;
-  var PANINO={frase:"Zitto e mangia!",src:"img/nonna-mangia-g.webp"},BIRRA={frase:"Zitto e bevi!",src:"img/nonna-beve-g.webp"},
-      TELEFONO={frase:"Phone eats last.",src:"img/nonna-telefono-g.webp"},DOLCE={frase:"«No, il dolce no»",src:"img/nonna-dolce-g.webp"},
-      REGALO={frase:"Regala una cena!",src:"img/nonna-gift-hd.webp",festa:2300,gira:true};
+  var PANINO={frase:"Zitto e mangia!",src:"img/nonna-mangia-g-l.webp"},BIRRA={frase:"Zitto e bevi!",src:"img/nonna-beve-g-l.webp"},
+      TELEFONO={frase:"Phone eats last.",src:"img/nonna-telefono-g.webp"},DOLCE={frase:"«No, il dolce no»",src:"img/nonna-dolce-g-l.webp"},
+      REGALO={frase:"Regala una cena!",src:"img/nonna-gift-hd-l.webp",festa:2300,gira:true};
   var fermo=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* coriandoli gialli, fucsia, neri e bianchi che partono dal centro del riquadro */
   function coriandoli(dove){
@@ -889,9 +892,13 @@ var EVENTO={
       f.classList.add('su');clearTimeout(t);t=setTimeout(function(){f.classList.remove('su')},vera?DURATA:2600);
       if(vera){
         inCorso=true;giro++;quale++;
-        im.src=sc.src+'#'+giro; /* l'indirizzo cambia a ogni tocco: così la scena riparte dall'inizio */
+        /* P 30: la scena si appoggia SOPRA la nonna ferma e compare solo quando è pronta (niente buchi sul telefono) */
+        var sv=document.createElement('img');sv.className='scena';sv.alt='';
+        sv.onload=function(){sv.classList.add('on');im.style.visibility='hidden';};
+        sv.src=sc.src+'#'+giro; /* indirizzo nuovo a ogni tocco: la scena riparte dall'inizio */
+        b.appendChild(sv);
         if(sc.festa)setTimeout(function(){coriandoli(b.parentNode.parentNode)},sc.festa);
-        clearTimeout(tm);tm=setTimeout(function(){inCorso=false;im.src=ferma;if(sc.gira)b.parentNode.parentNode.classList.add('compila');},DURATA);
+        clearTimeout(tm);tm=setTimeout(function(){inCorso=false;im.style.visibility='';if(sv.parentNode)sv.parentNode.removeChild(sv);if(sc.gira)b.parentNode.parentNode.classList.add('compila');},DURATA);
       }else{
         if(fermo)quale++;
         b.classList.remove('salta');void b.offsetWidth;b.classList.add('salta');
