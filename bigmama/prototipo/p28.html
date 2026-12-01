@@ -543,6 +543,8 @@ button.lattina:active img{transform:translateY(-4px) rotate(-3deg)}
 @keyframes barra{to{transform:scaleX(1)}}
 .hero .bollino{z-index:2}
 @media (prefers-reduced-motion:reduce){.giro img.on{animation:none}.giro img{transition:none}}
+/* P 28: sulla nonna delle birre il fumetto «Zitto e bevi!» resta fisso, il «Toccami» va accanto ai piedi */
+.nonna-beve .tocca{left:72%;top:auto;bottom:6%}
 </style>
 </head>
 <body>
@@ -859,9 +861,11 @@ var EVENTO={
       (function(el){setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},1900)})(c);
     }
   }
-  function nonna(idImg,idBtn,idFum,scene,subito){
+  function nonna(idImg,idBtn,idFum,scene,subito,fisso){
     var im=document.getElementById(idImg),b=document.getElementById(idBtn),f=document.getElementById(idFum);
     if(!im||!b||!f)return;
+    /* P 28: la nonna delle birre dice sempre «Zitto e bevi!», anche da ferma */
+    if(fisso){f.textContent=fisso;f.classList.add('su');}
     var ferma=im.getAttribute('src'),pronte={},chieste={},inCorso=false,quale=0,giro=0,t,tm;
     function carica(k){if(fermo||chieste[k])return;chieste[k]=true;var m=new Image();m.onload=function(){pronte[k]=true};m.src=scene[k].src;}
     if(subito){if(document.readyState==='complete')carica(0);else window.addEventListener('load',function(){carica(0)});}
@@ -876,7 +880,7 @@ var EVENTO={
       carica(k);carica((k+1)%scene.length); /* prepara anche la scena dopo */
       f.textContent=sc.frase;
       var vera=!fermo&&pronte[k];
-      f.classList.add('su');clearTimeout(t);t=setTimeout(function(){f.classList.remove('su')},vera?DURATA:2600);
+      f.classList.add('su');clearTimeout(t);t=setTimeout(function(){if(fisso){f.textContent=fisso;}else{f.classList.remove('su');}},vera?DURATA:2600);
       if(vera){
         inCorso=true;giro++;quale++;
         im.src=sc.src+'#'+giro; /* l'indirizzo cambia a ogni tocco: così la scena riparte dall'inizio */
@@ -890,7 +894,7 @@ var EVENTO={
     b.addEventListener('animationend',function(){b.classList.remove('salta')});
   }
   nonna('nonna-img','nonna-btn','nonna-fumetto',[PANINO,BIRRA,DOLCE],true);
-  nonna('nonna2-img','nonna2-btn','nonna2-fumetto',[BIRRA,PANINO],false);
+  nonna('nonna2-img','nonna2-btn','nonna2-fumetto',[BIRRA,PANINO],false,'Zitto e bevi!');
   nonna('nonna3-img','nonna3-btn','nonna3-fumetto',[REGALO],false);
 })();
 </script>
