@@ -564,6 +564,7 @@ button.lattina:active img{transform:translateY(-4px) rotate(-3deg)}
   .hero-frase{margin:0 0 16px}
   .hero .foto{order:2;margin:0 auto}
 }
+html{overflow-anchor:none} /* P 31: niente salti durante lo scorrimento */
 </style>
 </head>
 <body>
@@ -1163,6 +1164,29 @@ var EVENTO={
   g.addEventListener('click',function(){vai(k+1)});
   document.addEventListener('visibilitychange',function(){if(document.hidden)clearTimeout(tm);else vai(k);});
   vai(0);
+})();
+</script>
+<script>
+/* P 31: logo e voci del menù portano davvero dove devono (sul telefono lo scorrimento morbido si fermava a metà) */
+(function(){
+  var lento=window.matchMedia('(prefers-reduced-motion: reduce)').matches,tm;
+  function dove(id){
+    if(!id)return 0;var el=document.getElementById(id);if(!el)return null;
+    var h=document.querySelector('header');var off=h?h.getBoundingClientRect().height:0;
+    return Math.max(0,el.getBoundingClientRect().top+window.scrollY-off+1);
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(function(l){
+    l.addEventListener('click',function(e){
+      var id=l.getAttribute('href').slice(1),y=dove(id);if(y===null)return;
+      e.preventDefault();
+      try{history.replaceState(null,'',location.pathname+location.search+(id?'#'+id:''))}catch(_){}
+      window.scrollTo({top:y,behavior:lento?'auto':'smooth'});
+      clearTimeout(tm);
+      /* a fine corsa: se le immagini caricate hanno spostato la pagina, si corregge */
+      tm=setTimeout(function(){var y2=dove(id);if(Math.abs(window.scrollY-y2)>4)window.scrollTo({top:y2,behavior:lento?'auto':'smooth'});},1100);
+      setTimeout(function(){var y3=dove(id);if(Math.abs(window.scrollY-y3)>4)window.scrollTo(0,y3);},2200);
+    });
+  });
 })();
 </script>
 </body>
