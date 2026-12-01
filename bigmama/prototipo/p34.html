@@ -638,6 +638,9 @@ html{overflow-anchor:none} /* P 31: niente salti durante lo scorrimento */
 }
 
 /* P 34: nonna intera nel tondo, non tagliata */
+/* P 34: «Dove siamo» da 700 px: mappa alta quanto la colonna accanto e con spazio per l'ombra */
+@media (min-width:700px){#dove-siamo .dueco{align-items:stretch}#dove-siamo .mappa{display:flex;margin-right:10px;min-height:380px}#dove-siamo .mappa iframe{height:auto!important;flex:1;min-height:380px}}
+@media (min-width:700px) and (max-width:1099px){#dove-siamo .social{flex-wrap:nowrap;gap:8px}#dove-siamo .social a{padding-left:14px;padding-right:14px;font-size:15px;white-space:nowrap}}
 /* P 34: dai 700 px in su la foto è alta quanto il testo accanto (prima parte e «Come la nonna») */
 @media (min-width:700px){.hero .wrap{align-items:center}.hero .foto img.piatto{height:var(--hh,auto)!important;width:auto!important;max-width:100%!important;min-width:0!important;aspect-ratio:1125/2000;object-fit:cover}#chi-siamo .dueco{align-items:center}#chi-siamo .cornice{width:auto!important;justify-self:center}#chi-siamo .cornice img.grande{height:var(--ch,auto);width:auto;max-width:100%;aspect-ratio:4/5;object-fit:cover}#chi-siamo .t .g{display:block}#chi-siamo .t{font-size:clamp(34px,4.2vw,56px)}}
 .timbro img{height:80%;top:53%}
@@ -886,7 +889,7 @@ html{overflow-anchor:none} /* P 31: niente salti durante lo scorrimento */
 
 <footer><div class="wrap">
   Food Brand di Delli Santi Andrea &amp; Tikulin Marco S.n.c. · P.IVA 03072300308 · Privacy · Cookie (iubenda)
-  <div class="avviso">Prototipo P 26 · 24/11/2026 · anteprima SocialFOX, non è ancora il sito vero</div>
+  <div class="avviso">Prototipo P 34 · 01/12/2026 · anteprima SocialFOX, non è ancora il sito vero</div>
 </div>
 <div class="firma">Made with love by SocialFOX <span aria-hidden="true">🦊</span></div>
 </footer>
