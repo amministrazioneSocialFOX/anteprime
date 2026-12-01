@@ -734,6 +734,7 @@ html{overflow-anchor:none} /* P 31: niente salti durante lo scorrimento */
 /* P 34: le scene della nonna sono video trasparenti (la scheda video li decodifica: niente scatti) */
 .nonna button video.scena{position:absolute;left:0;top:0;width:100%;height:auto;opacity:0;pointer-events:none;background:transparent}
 .nonna button video.scena.on{opacity:1}
+.cibo-vola{transition:transform .5s cubic-bezier(.5,-0.3,.6,1),opacity .22s ease .26s!important}
 .saluto-nonna{position:relative}
 .saluto-nonna video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none;filter:drop-shadow(5px 6px 0 rgba(0,0,0,.35))}
 .saluto-nonna video.on{opacity:1}
@@ -1122,13 +1123,13 @@ var EVENTO={
         inCorso=true;giro++;quale++;
         /* P 30: la scena si appoggia SOPRA la nonna ferma e compare solo quando è pronta (niente buchi sul telefono) */
         var sv,vv=vids[k];
-        if(vv){sv={video:vv};vv.currentTime=0;var mostra=function(){vv.classList.add('on');im.style.visibility='hidden';};var pp=vv.play();if(pp&&pp.then)pp.then(function(){requestAnimationFrame(mostra)}).catch(mostra);else mostra();}
+        if(vv){sv={video:vv};try{if(vv.currentTime>0.05)vv.currentTime=0;}catch(e){}vv.classList.add('on');im.style.visibility='hidden';var pp=vv.play();if(pp&&pp.catch)pp.catch(function(){vv.classList.remove('on');im.style.visibility='';});}
         else{sv=document.createElement('img');sv.className='scena';sv.alt='';
         sv.onload=function(){sv.classList.add('on');im.style.visibility='hidden';};
         sv.src=sc.src+'#'+giro; /* indirizzo nuovo a ogni tocco: la scena riparte dall'inizio */
         b.appendChild(sv);}
         if(sc.festa)setTimeout(function(){coriandoli(b.parentNode.parentNode)},sc.festa);
-        clearTimeout(tm);tm=setTimeout(function(){inCorso=false;im.style.visibility='';if(sv.video){sv.video.pause();sv.video.classList.remove('on');}else if(sv.parentNode)sv.parentNode.removeChild(sv);if(sc.gira)b.parentNode.parentNode.classList.add('compila');},DURATA);
+        clearTimeout(tm);tm=setTimeout(function(){inCorso=false;im.style.visibility='';if(sv.video){sv.video.pause();sv.video.classList.remove('on');try{sv.video.currentTime=0;}catch(e){}}else if(sv.parentNode)sv.parentNode.removeChild(sv);if(sc.gira)b.parentNode.parentNode.classList.add('compila');},DURATA);
       }else{
         if(fermo)quale++;else attesa=k;
         b.classList.remove('salta');void b.offsetWidth;b.classList.add('salta');
