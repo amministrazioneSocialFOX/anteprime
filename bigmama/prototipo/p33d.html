@@ -581,6 +581,10 @@ html{overflow-anchor:none} /* P 31: niente salti durante lo scorrimento */
   .hm-cta .btn{justify-content:center}
   .hm-stelle{margin-top:16px;font-size:14px}
   .hm .btn{box-shadow:5px 5px 0 var(--fucsia)}
+  .hm .nonna{z-index:6}
+  .hm .nonna button img{display:block}
+  .hm .nonna .fumetto{font-size:16px;max-width:170px;white-space:nowrap}
+  .hm .nonna .tocca{font-size:13px;padding:5px 11px 5px 8px}
   .hm .btn:active{transform:translateY(1px) scale(.98)}
   @keyframes hm-entra{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
   @keyframes hm-galleggia{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-10px) rotate(calc(var(--r,0deg) + 3deg))}}
@@ -598,6 +602,8 @@ html{overflow-anchor:none} /* P 31: niente salti durante lo scorrimento */
   .hm-nonnaV{position:absolute;left:-14px;bottom:-26px;width:30%;height:auto;transform:rotate(-8deg);filter:drop-shadow(4px 5px 0 var(--fucsia))}
   .hm-rec{position:absolute;top:14px;left:14px;padding:5px 11px;border-radius:999px;background:var(--fucsia);color:#fff;border:2px solid var(--nero);font:700 12px/1 var(--testi,inherit);letter-spacing:.02em}
   .hm-video .hm-cta{margin-top:40px}
+  .hm-video .nonna .fumetto{left:62%;bottom:70%}
+  .hm-video .nonna .tocca{left:64%;top:12%}
 }
 </style>
 </head>
@@ -615,7 +621,7 @@ html{overflow-anchor:none} /* P 31: niente salti durante lo scorrimento */
   <p class="hm-frase"><b>Cucina a prova di nonna.</b> <span>Burger, pizze e crocchè da urlo.</span></p>
   <div class="hm-schermo">
     <video src="img/hero-video.mp4" poster="img/hero-video-poster.webp" autoplay muted loop playsinline preload="auto" aria-label="Burger Big Mama preparati in cucina: formaggio che cola e bandierina Zitto e mangia"></video>
-    <img class="hm-nonnaV" src="img/nonna-ferma-hd.webp" alt="" width="1120" height="1494">
+    <div class="nonna hm-nonnaV"><button type="button" id="nonnaM-btn" aria-label="Tocca la nonna: a ogni tocco fa una scena diversa"><img id="nonnaM-img" src="img/nonna-ferma-hd.webp" alt="" width="1120" height="1494"></button><span class="fumetto" id="nonnaM-fumetto" role="status"></span><span class="tocca" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M9 11V5a1.6 1.6 0 0 1 3.2 0v5.2l4.3.9a2.4 2.4 0 0 1 1.9 2.7l-.6 4a3 3 0 0 1-3 2.6h-3.2a3 3 0 0 1-2.3-1.1L6 15.2a1.5 1.5 0 0 1 2.2-2l.8.8"/></svg>Toccami</span></div>
     <span class="hm-rec" aria-hidden="true">● in cucina adesso</span>
   </div>
   <div class="hm-cta"><div class="btns">
@@ -964,6 +970,7 @@ var EVENTO={
     b.addEventListener('animationend',function(){b.classList.remove('salta')});
   }
   nonna('nonna-img','nonna-btn','nonna-fumetto',[PANINO,BIRRA,DOLCE],true);
+  nonna('nonnaM-img','nonnaM-btn','nonnaM-fumetto',[PANINO,BIRRA,DOLCE],true); /* P 33: nonna della prima parte sul telefono */
   nonna('nonna2-img','nonna2-btn','nonna2-fumetto',[BIRRA,PANINO],false);
   nonna('nonna3-img','nonna3-btn','nonna3-fumetto',[REGALO],false);
 })();

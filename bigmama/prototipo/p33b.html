@@ -581,6 +581,10 @@ html{overflow-anchor:none} /* P 31: niente salti durante lo scorrimento */
   .hm-cta .btn{justify-content:center}
   .hm-stelle{margin-top:16px;font-size:14px}
   .hm .btn{box-shadow:5px 5px 0 var(--fucsia)}
+  .hm .nonna{z-index:6}
+  .hm .nonna button img{display:block}
+  .hm .nonna .fumetto{font-size:16px;max-width:170px;white-space:nowrap}
+  .hm .nonna .tocca{font-size:13px;padding:5px 11px 5px 8px}
   .hm .btn:active{transform:translateY(1px) scale(.98)}
   @keyframes hm-entra{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
   @keyframes hm-galleggia{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-10px) rotate(calc(var(--r,0deg) + 3deg))}}
@@ -968,6 +972,7 @@ var EVENTO={
     b.addEventListener('animationend',function(){b.classList.remove('salta')});
   }
   nonna('nonna-img','nonna-btn','nonna-fumetto',[PANINO,BIRRA,DOLCE],true);
+  nonna('nonnaM-img','nonnaM-btn','nonnaM-fumetto',[PANINO,BIRRA,DOLCE],true); /* P 33: nonna della prima parte sul telefono */
   nonna('nonna2-img','nonna2-btn','nonna2-fumetto',[BIRRA,PANINO],false);
   nonna('nonna3-img','nonna3-btn','nonna3-fumetto',[REGALO],false);
 })();
