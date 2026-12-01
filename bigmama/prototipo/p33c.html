@@ -1295,9 +1295,10 @@ var EVENTO={
   /* tocco sulla nonna: prende il cibo illuminato */
   b.parentNode.addEventListener('click',function(){b.dispatchEvent(new CustomEvent('scegli',{detail:{k:cur}}));},true);
   /* tocco su un cibo: la nonna prende proprio quello */
-  document.querySelectorAll('.hm-orbita img').forEach(function(i){i.addEventListener('click',function(){if(occupata)return;segna(+i.dataset.cibo);b.click();});});
+  var attendo=0;
+  document.querySelectorAll('.hm-orbita img').forEach(function(i){i.addEventListener('click',function(){if(occupata)return;segna(+i.dataset.cibo);occupata=true;clearTimeout(attendo);attendo=setTimeout(function(){occupata=false;},20000);b.click();});});
   b.addEventListener('scena',function(e){
-    if(!e.detail.vera)return;occupata=true;if(tap)tap.style.opacity='0';
+    if(!e.detail.vera)return;clearTimeout(attendo);occupata=true;if(tap)tap.style.opacity='0';
     var cibo=document.querySelector('.hm-orbita img[data-cibo="'+e.detail.k+'"]');if(!cibo)return;
     cibo.classList.remove('prossimo');cibo.classList.add('lampo');
     var da=cibo.getBoundingClientRect(),a=b.getBoundingClientRect();
