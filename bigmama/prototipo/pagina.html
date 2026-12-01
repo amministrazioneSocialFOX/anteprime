@@ -742,6 +742,18 @@ html{overflow-anchor:none} /* P 31: niente salti durante lo scorrimento */
 </style>
 </head>
 <body>
+<script>
+/* P 34: immagini che non si caricano → riprova dopo 0,8 / 2 / 4 secondi (Giovanni 01/12: crocchè col «?» su iPhone) */
+(function(){
+  function riprova(im){var n=+(im.getAttribute('data-riprova')||0);if(n>=3)return;im.setAttribute('data-riprova',n+1);
+    var base=(im.getAttribute('src')||'').split(/[?#]/)[0];if(!base||/^data:/.test(base))return;
+    setTimeout(function(){im.src=base+'?r='+(n+1)+'-'+Date.now();},[800,2000,4000][n]);}
+  document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&!t.classList.contains('scena'))riprova(t);},true);
+  /* immagini già fallite prima che questo script partisse */
+  [].slice.call(document.images).forEach(function(im){if(im.complete&&im.naturalWidth===0&&im.getAttribute('src')&&!im.getAttribute('loading'))riprova(im);});
+})();
+</script>
+
 
 <header><div class="wrap">
   <a class="logo" href="#" aria-label="Big Mama, torna su"><img src="img/logo-bigmama-2026.webp" alt="Big Mama" width="840" height="528"></a>
