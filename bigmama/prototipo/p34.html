@@ -709,6 +709,22 @@ html{overflow-anchor:none} /* P 31: niente salti durante lo scorrimento */
 .saluto-nonna img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(5px 6px 0 rgba(0,0,0,.35))}
 @media (min-width:700px){.saluto{padding-top:46px}.saluto-nonna{width:320px;margin-top:-50px}}
 .saluto .t,.saluto p{position:relative;z-index:1}
+
+/* P 34 antilag: 1) le cose che girano stanno su un livello proprio (la scheda grafica le sposta senza ridisegnarle) */
+.hm-orbita,.hm-orbita img,.hm-orbita .o-tap,.l3d-raggi,.pannello .prodotto,.tocca{will-change:transform}
+/* 2) tutto quello che non si vede è fermo; col 3D aperto è ferma tutta la pagina sotto */
+.dorme,.dorme *,.dorme::before,.dorme::after,.dorme *::before,.dorme *::after,html.l3d-su body > :not(#l3d),html.l3d-su body > :not(#l3d) *,html.l3d-su body > :not(#l3d)::before,html.l3d-su body > :not(#l3d)::after,html.l3d-su body > :not(#l3d) *::before,html.l3d-su body > :not(#l3d) *::after{animation-play-state:paused!important}
+/* 3) il pallino «Aperto» pulsa con un anello che cresce (niente ombra ridisegnata) */
+.aperto.si i{position:relative;animation:none!important;box-shadow:none!important}
+.aperto.si i::after{content:"";position:absolute;inset:0;border-radius:50%;background:#2ECC71;animation:p34-anello 1.8s ease-out infinite}
+@keyframes p34-anello{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.aperto.si i::after{animation:none;opacity:0}}
+/* 4) al passaggio del mouse le lattine si muovono e basta (l'ombra animata pesava) */
+@media (hover:hover) and (pointer:fine){.lattina img{transition:transform .4s cubic-bezier(.3,1.7,.5,1)!important}.lattina:hover img{filter:none!important}}
+/* 5) la nonna con la birra non esce dal bordo fra 700 e 1099 px (tablet) */
+@media (min-width:700px) and (max-width:1099px){.birre .nonna-beve{transform:translate(-6%,13%) rotate(-8deg)!important}}
+/* 6) le sezioni lontane dallo schermo non si disegnano finché non ci arrivi */
+.recensioni,#dove-siamo,.saluto,footer{content-visibility:auto;contain-intrinsic-size:auto 700px}
 </style>
 </head>
 <body>
@@ -1470,6 +1486,20 @@ var EVENTO={
   function saluta(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;clearTimeout(t);im.src=scena+'?t='+Date.now();t=setTimeout(function(){im.src=ferma},6100)}
   b.addEventListener('click',saluta);
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){pre.src=scena;if(e.intersectionRatio>.55)saluta();}})},{threshold:[0,.6]});io.observe(b);}
+})();
+</script>
+<script>
+/* P 34 antilag: ferma animazioni e video quando non si vedono o quando è aperta la lattina 3D */
+(function(){
+  var html=document.documentElement,box=document.getElementById('l3d');
+  var vids=[].slice.call(document.querySelectorAll('video'));
+  function video(){vids.forEach(function(v){var r=v.getBoundingClientRect(),vis=r.bottom>0&&r.top<innerHeight&&r.width>0&&!html.classList.contains('l3d-su')&&!document.hidden;if(vis){if(v.paused&&v.autoplay){var p=v.play();if(p&&p.catch)p.catch(function(){});}}else if(!v.paused)v.pause();});}
+  if(box&&'MutationObserver' in window){new MutationObserver(function(){html.classList.toggle('l3d-su',box.classList.contains('aperto'));video();}).observe(box,{attributes:true,attributeFilter:['class']});}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('dorme',!e.isIntersecting);});video();},{rootMargin:'150px 0px'});
+    [].slice.call(document.querySelectorAll('main > section, .hm, .hero')).forEach(function(s){io.observe(s);});
+  }
+  document.addEventListener('visibilitychange',video);
 })();
 </script>
 </body>
