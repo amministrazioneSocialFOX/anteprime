@@ -728,6 +728,16 @@ html{overflow-anchor:none} /* P 31: niente salti durante lo scorrimento */
 @media (min-width:700px) and (max-width:1099px){.birre .nonna-beve{transform:translate(-6%,13%) rotate(-8deg)!important}}
 /* 6) le sezioni lontane dallo schermo non si disegnano finché non ci arrivi */
 .recensioni,#dove-siamo,.saluto,footer{content-visibility:auto;contain-intrinsic-size:auto 700px}
+
+/* P 34: la pizza mortadella e burrata nella giostra (al posto della lattina, che era alta e stretta) */
+.hm-orbita .o3{width:116px!important;margin:-38px 0 0 -58px!important}
+/* P 34: le scene della nonna sono video trasparenti (la scheda video li decodifica: niente scatti) */
+.nonna button video.scena{position:absolute;left:0;top:0;width:100%;height:auto;opacity:0;pointer-events:none;background:transparent}
+.nonna button video.scena.on{opacity:1}
+.saluto-nonna{position:relative}
+.saluto-nonna video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none;filter:drop-shadow(5px 6px 0 rgba(0,0,0,.35))}
+.saluto-nonna video.on{opacity:1}
+.saluto-nonna.va img{visibility:hidden}
 </style>
 </head>
 <body>
@@ -744,7 +754,7 @@ html{overflow-anchor:none} /* P 31: niente salti durante lo scorrimento */
     <div class="hm-orbita">
       <img class="o1" data-cibo="0" src="img/giro/panino.webp" alt="" width="420" height="412">
       <img class="o2" data-cibo="1" src="img/giro/crocche-lisce.webp" alt="" width="420" height="290">
-      <img class="o3" data-cibo="2" src="img/giro/onesta.webp" alt="" width="220" height="549">
+      <img class="o3" data-cibo="2" src="img/giro/pizza.webp" alt="" width="480" height="318">
       <img class="o4" data-cibo="3" src="img/giro/dolce.webp" alt="" width="420" height="335">
     </div>
     <div class="nonna hm-nonnaG"><button type="button" id="nonnaM-btn" aria-label="Tocca la nonna: a ogni tocco fa una scena diversa"><img id="nonnaM-img" src="img/nonna-ferma-hd.webp" alt="" width="1120" height="1494"></button><span class="fumetto" id="nonnaM-fumetto" role="status"></span><span class="tocca" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M9 11V5a1.6 1.6 0 0 1 3.2 0v5.2l4.3.9a2.4 2.4 0 0 1 1.9 2.7l-.6 4a3 3 0 0 1-3 2.6h-3.2a3 3 0 0 1-2.3-1.1L6 15.2a1.5 1.5 0 0 1 2.2-2l.8.8"/></svg><b class="sr">Tocca la nonna</b></span></div>
@@ -1048,7 +1058,14 @@ var EVENTO={
    Le scene si caricano dopo il resto della pagina. Frasi e ordine si cambiano qui sotto. */
 (function(){
   var DURATA=5950;
-  var CROCCHE={frase:"Crocchè d'oro! Wow!",src:"img/nonna-crocche-l.webp"};
+  var CROCCHE={frase:"Crocchè d'oro! Wow!",src:"img/nonna-crocche-l.webp"},PIZZA={frase:"Pizza della nonna!",src:"img/nonna-pizza-l.webp"};
+  /* P 34: le scene diventano video trasparenti. Safari e iPhone: HEVC con trasparenza (.mov); gli altri: WebM VP9 (.webm).
+     Se il browser non li sa leggere si torna ai WebP animati di prima. */
+  var UA=navigator.userAgent,APPLE=/AppleWebKit/.test(UA)&&!/Chrome|Chromium|Android|Edg|OPR/.test(UA);
+  var VT=document.createElement('video'),VIDEO=!!(VT.canPlayType&&(APPLE?VT.canPlayType('video/mp4; codecs="hvc1"')||APPLE:VT.canPlayType('video/webm; codecs="vp9"')));
+  function vsrc(s){return /-l\.webp$/.test(s)?s.replace('img/','img/video/').replace(/\.webp$/,APPLE?'.mov':'.webm'):null;}
+  window.BM_VIDEO={ok:VIDEO,apple:APPLE,src:vsrc};
+
   var PANINO={frase:"Zitto e mangia!",src:"img/nonna-mangia-g-l.webp"},BIRRA={frase:"Zitto e bevi!",src:"img/nonna-beve-g-l.webp"},
       TELEFONO={frase:"Phone eats last.",src:"img/nonna-telefono-g.webp"},DOLCE={frase:"«No, il dolce no»",src:"img/nonna-dolce-g-l.webp"},
       REGALO={frase:"Regala una cena!",src:"img/nonna-gift-hd-l.webp",festa:2300,gira:true};
@@ -1075,7 +1092,18 @@ var EVENTO={
     if(!im||!b||!f)return;
     var ferma=im.getAttribute('src'),pronte={},chieste={},inCorso=false,quale=0,giro=0,t,tm;
     var attesa=-1; /* P 33 C: se la scena non è ancora arrivata, parte appena arriva */
-    function carica(k){if(fermo||chieste[k])return;chieste[k]=true;var m=new Image();m.onload=function(){pronte[k]=true;if(attesa===k){attesa=-1;quale=k;b.click();}};m.src=scene[k].src;}
+    var vids={};var codaS=[],scaldaOcc=false;function scalda(v,fatto){codaS.push([v,fatto]);if(!scaldaOcc)prossimaS();}
+    function prossimaS(){var x=codaS.shift();if(!x){scaldaOcc=false;return;}scaldaOcc=true;var v=x[0],fatto=x[1];v.style.opacity='0.01';
+      var fine=function(){if(!v.classList.contains('on')){try{v.pause();v.currentTime=0;}catch(e){}}v.style.opacity='';fatto();setTimeout(prossimaS,120);};
+      try{var p=v.play();if(p&&p.then)p.then(function(){setTimeout(fine,450)}).catch(function(){v.style.opacity='';fatto();setTimeout(prossimaS,120);});else setTimeout(fine,450);}catch(e){v.style.opacity='';fatto();prossimaS();}}
+    function pronta(k){if(pronte[k])return;pronte[k]=true;if(attesa===k){attesa=-1;quale=k;b.click();}}
+    function carica(k){if(fermo||chieste[k])return;chieste[k]=true;var vs=VIDEO&&!scene[k].novideo&&vsrc(scene[k].src);
+      if(vs&&b.offsetParent!==null){var v=document.createElement('video');v.className='scena';v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.preload='auto';v.setAttribute('aria-hidden','true');v.disablePictureInPicture=true;
+        var ok=false;v.addEventListener('canplaythrough',function(){if(!ok){ok=true;vids[k]=v;pronta(k);}});
+        v.addEventListener('error',function(){if(v.parentNode)v.parentNode.removeChild(v);vids[k]=null;chieste[k]=false;scene[k].novideo=true;carica(k);});
+        v.src=vs;b.appendChild(v);try{v.load();}catch(e){}scalda(v,function(){if(!ok){ok=true;vids[k]=v;pronta(k);}});
+        return;}
+      var m=new Image();m.onload=function(){pronte[k]=true;if(attesa===k){attesa=-1;quale=k;b.click();}};m.src=scene[k].src;}
     if(subito){var tutte=function(){for(var q=0;q<scene.length;q++)carica(q)}; /* P 33 C: tutte le scene pronte, il primo tocco anima subito */ if(document.readyState==='complete')tutte();else window.addEventListener('load',tutte);}
     else if('IntersectionObserver' in window){
       var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){carica(0);io.disconnect();}})},{rootMargin:'600px'});
@@ -1093,12 +1121,14 @@ var EVENTO={
       if(vera){
         inCorso=true;giro++;quale++;
         /* P 30: la scena si appoggia SOPRA la nonna ferma e compare solo quando è pronta (niente buchi sul telefono) */
-        var sv=document.createElement('img');sv.className='scena';sv.alt='';
+        var sv,vv=vids[k];
+        if(vv){sv={video:vv};vv.currentTime=0;var mostra=function(){vv.classList.add('on');im.style.visibility='hidden';};var pp=vv.play();if(pp&&pp.then)pp.then(function(){requestAnimationFrame(mostra)}).catch(mostra);else mostra();}
+        else{sv=document.createElement('img');sv.className='scena';sv.alt='';
         sv.onload=function(){sv.classList.add('on');im.style.visibility='hidden';};
         sv.src=sc.src+'#'+giro; /* indirizzo nuovo a ogni tocco: la scena riparte dall'inizio */
-        b.appendChild(sv);
+        b.appendChild(sv);}
         if(sc.festa)setTimeout(function(){coriandoli(b.parentNode.parentNode)},sc.festa);
-        clearTimeout(tm);tm=setTimeout(function(){inCorso=false;im.style.visibility='';if(sv.parentNode)sv.parentNode.removeChild(sv);if(sc.gira)b.parentNode.parentNode.classList.add('compila');},DURATA);
+        clearTimeout(tm);tm=setTimeout(function(){inCorso=false;im.style.visibility='';if(sv.video){sv.video.pause();sv.video.classList.remove('on');}else if(sv.parentNode)sv.parentNode.removeChild(sv);if(sc.gira)b.parentNode.parentNode.classList.add('compila');},DURATA);
       }else{
         if(fermo)quale++;else attesa=k;
         b.classList.remove('salta');void b.offsetWidth;b.classList.add('salta');
@@ -1108,7 +1138,7 @@ var EVENTO={
     b.addEventListener('scegli',function(e){if(!inCorso)quale=e.detail.k;}); /* P 33 C: si sceglie il cibo */
   }
   nonna('nonna-img','nonna-btn','nonna-fumetto',[PANINO,BIRRA,DOLCE],true);
-  nonna('nonnaM-img','nonnaM-btn','nonnaM-fumetto',[PANINO,CROCCHE,BIRRA,DOLCE],true); /* P 33: nonna della prima parte sul telefono */
+  nonna('nonnaM-img','nonnaM-btn','nonnaM-fumetto',[PANINO,CROCCHE,PIZZA,DOLCE],true); /* P 33: nonna della prima parte sul telefono */
   nonna('nonna2-img','nonna2-btn','nonna2-fumetto',[BIRRA,PANINO],false);
   nonna('nonna3-img','nonna3-btn','nonna3-fumetto',[REGALO],false);
 })();
@@ -1486,9 +1516,14 @@ var EVENTO={
 /* P 34: la nonna saluta quando arrivi in fondo (e se la tocchi) */
 (function(){
   var b=document.querySelector('.saluto-nonna');if(!b)return;var im=b.querySelector('img'),scena=im.getAttribute('data-scena'),ferma=im.getAttribute('src'),t=0,pre=new Image();
-  function saluta(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;clearTimeout(t);im.src=scena+'?t='+Date.now();t=setTimeout(function(){im.src=ferma},6100)}
+  var V=window.BM_VIDEO,vid=null,vs=V&&V.ok&&V.src(scena);
+  if(vs){vid=document.createElement('video');vid.muted=true;vid.setAttribute('muted','');vid.playsInline=true;vid.setAttribute('playsinline','');vid.preload='none';vid.setAttribute('aria-hidden','true');vid.src=vs;b.appendChild(vid);
+    vid.addEventListener('error',function(){vid=null;b.classList.remove('va');});vid.addEventListener('ended',function(){vid.classList.remove('on');b.classList.remove('va');});}
+  function saluta(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;clearTimeout(t);
+    if(vid){vid.currentTime=0;var p=vid.play();var on=function(){vid.classList.add('on');b.classList.add('va');};if(p&&p.then)p.then(on).catch(function(){});else on();return;}
+    im.src=scena+'?t='+Date.now();t=setTimeout(function(){im.src=ferma},6100)}
   b.addEventListener('click',saluta);
-  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){pre.src=scena;if(e.intersectionRatio>.55)saluta();}})},{threshold:[0,.6]});io.observe(b);}
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(vid){if(vid.preload!=='auto'){vid.preload='auto';vid.load();}}else pre.src=scena;if(e.intersectionRatio>.55)saluta();}})},{threshold:[0,.6]});io.observe(b);}
 })();
 </script>
 <script>
