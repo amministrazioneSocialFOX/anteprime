@@ -638,6 +638,8 @@ html{overflow-anchor:none} /* P 31: niente salti durante lo scorrimento */
 }
 
 /* P 34: nonna intera nel tondo, non tagliata */
+/* P 34: portatili bassi (es. 1280x720): «Come la nonna» sta in una schermata */
+@media (min-width:900px) and (max-height:860px){#chi-siamo{padding:28px 0 36px}#chi-siamo .dueco{align-items:center;gap:48px}#chi-siamo .cornice{width:min(100%,calc((100vh - 150px)*.8));justify-self:center}#chi-siamo .t{font-size:clamp(32px,4vw,46px);margin-bottom:10px}#chi-siamo .t .g{display:block}#chi-siamo .dueco p{margin:0 0 6px}#chi-siamo .ricetta{margin-top:12px;padding:18px 22px 10px}#chi-siamo .ricetta li{padding-top:7px;padding-bottom:7px}}
 .timbro img{height:80%;top:53%}
 /* ===== P 34 (01/12): la pagina si muove mentre scendi, SOLO sul telefono (micro-interactions: entrate rapide, rimbalzo leggero) ===== */
 @media (max-width:699px) and (prefers-reduced-motion:no-preference){
