@@ -344,6 +344,7 @@ footer .avviso{margin-top:10px;font-size:12px;opacity:.75}
 .dove b{display:block;font-size:18px;line-height:1.25}
 .dove small{display:block;font-size:15px;font-weight:600;opacity:.82;margin-top:2px}
 .dove a{display:inline-block;margin-top:6px;font-size:15px;font-weight:700;color:var(--giallo);text-underline-offset:3px;min-height:28px}
+@media (max-width:699px){.dove a{display:inline-flex;align-items:center;min-height:44px;margin-top:0;padding-right:8px}} /* P 34 (02/12): tasto comodo da toccare */
 /* lattine come tasti */
 button.lattina{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:14px}
 button.lattina img{pointer-events:none}
@@ -602,7 +603,9 @@ html{overflow-anchor:none} /* P 31: niente salti durante lo scorrimento */
   .hm-nonnaP .hm-h1{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;justify-content:center}
   .hm-nonnaP .hm-titolo{width:min(84%,320px);filter:drop-shadow(4px 5px 0 var(--fucsia))}
   /* il cibo gira intorno alla nonna: il cerchio ruota, ogni cibo ruota al contrario e resta dritto */
-  .hm-orbita{position:absolute;left:50%;top:176px;width:290px;height:290px;margin:-145px 0 0 -145px;animation:hm-gira2 20s linear infinite;z-index:2}
+  .hm-orbita{position:absolute;left:50%;top:176px;width:290px;height:290px;margin:-145px 0 0 -145px;
+    width:min(290px,calc((100vw - 8px)*.7071));height:min(290px,calc((100vw - 8px)*.7071));margin:calc(min(290px,calc((100vw - 8px)*.7071))/-2) 0 0 calc(min(290px,calc((100vw - 8px)*.7071))/-2); /* P 34 (02/12): anche girata di 45° resta dentro lo schermo */
+    animation:hm-gira2 20s linear infinite;z-index:2}
   @keyframes hm-gira2{to{transform:rotate(360deg)}}
   .hm-orbita img{position:absolute;width:108px;height:auto;margin:-50px 0 0 -50px;filter:drop-shadow(4px 5px 0 var(--fucsia));animation:hm-contro 20s linear infinite}
   @keyframes hm-contro{to{transform:rotate(-360deg)}}
@@ -870,7 +873,7 @@ html{overflow-anchor:none} /* P 31: niente salti durante lo scorrimento */
 
 <section class="gift pattern" aria-labelledby="t-gift"><div class="wrap dueco entra">
   <div class="video">
-    <video id="vid-gift" src="img/giftcard.mp4" poster="img/giftcard-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Video: la gift card di Big Mama spiegata al bancone"></video>
+    <video id="vid-gift" data-src="img/giftcard.mp4" poster="img/giftcard-poster.jpg" autoplay muted loop playsinline preload="none" aria-label="Video: la gift card di Big Mama spiegata al bancone"></video>
     <div class="comandi">
       <button type="button" id="v-indietro" aria-label="Indietro di 5 secondi"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 6V2L5 7l6 5V8a6 6 0 1 1-6 6H3a8 8 0 1 0 8-8Z"/><text x="12.2" y="17.2" font-size="6.5" font-family="Arial" font-weight="700" text-anchor="middle" fill="currentColor">5</text></svg></button>
       <button type="button" id="v-play" aria-label="Pausa"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="v-play-ico" fill="currentColor" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
@@ -1109,15 +1112,24 @@ var EVENTO={
     function prossimaS(){var x=codaS.shift();if(!x){scaldaOcc=false;return;}scaldaOcc=true;var v=x[0],fatto=x[1];v.style.opacity='0.01';
       var fine=function(){if(!v.classList.contains('on')){try{v.pause();v.currentTime=0;}catch(e){}}v.style.opacity='';fatto();setTimeout(prossimaS,120);};
       try{var p=v.play();if(p&&p.then)p.then(function(){setTimeout(fine,450)}).catch(function(){v.style.opacity='';fatto();setTimeout(prossimaS,120);});else setTimeout(fine,450);}catch(e){v.style.opacity='';fatto();prossimaS();}}
-    function pronta(k){if(pronte[k])return;pronte[k]=true;if(attesa===k){attesa=-1;quale=k;b.click();}}
+    var inFila=false; /* P 34 peso: le scene arrivano una alla volta, così non rubano banda alle foto */
+    function pronta(k){if(pronte[k])return;pronte[k]=true;if(attesa===k){attesa=-1;quale=k;b.click();}if(inFila){for(var q=0;q<scene.length;q++)if(!chieste[q]){carica(q);break;}}}
     function carica(k){if(fermo||chieste[k])return;chieste[k]=true;var vs=VIDEO&&!scene[k].novideo&&vsrc(scene[k].src);
       if(vs&&b.offsetParent!==null){var v=document.createElement('video');v.className='scena';v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.preload='auto';v.setAttribute('aria-hidden','true');v.disablePictureInPicture=true;
         var ok=false;v.addEventListener('canplaythrough',function(){if(!ok){ok=true;vids[k]=v;pronta(k);}});
         v.addEventListener('error',function(){if(v.parentNode)v.parentNode.removeChild(v);vids[k]=null;chieste[k]=false;scene[k].novideo=true;carica(k);});
         v.src=vs;b.appendChild(v);try{v.load();}catch(e){}scalda(v,function(){if(!ok){ok=true;vids[k]=v;pronta(k);}});
         return;}
-      var m=new Image();m.onload=function(){pronte[k]=true;if(attesa===k){attesa=-1;quale=k;b.click();}};m.src=scene[k].src;}
-    if(subito){var tutte=function(){for(var q=0;q<scene.length;q++)carica(q)}; /* P 33 C: tutte le scene pronte, il primo tocco anima subito */ if(document.readyState==='complete')tutte();else window.addEventListener('load',tutte);}
+      var m=new Image();m.onload=function(){pronta(k);};m.src=scene[k].src;}
+    if(subito){
+      /* P 34 peso (02/12): prima le foto; le scene partono solo dopo il caricamento della pagina E quando questa nonna è a meno di 600 px
+         dallo schermo (quella nascosta, telefono o computer, non scarica niente). Poi tutte in fila: il primo tocco anima subito. */
+      var caricata=document.readyState==='complete',vicina=false,partita=false;
+      var parti=function(){if(partita||!caricata||!vicina)return;partita=true;inFila=true;for(var q=0;q<scene.length;q++)if(!chieste[q]){carica(q);break;}};
+      if(!caricata)window.addEventListener('load',function(){caricata=true;parti();});
+      if('IntersectionObserver' in window){var iov=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){vicina=true;iov.disconnect();parti();}})},{rootMargin:'600px'});iov.observe(b);}
+      else{vicina=true;parti();}
+    }
     else if('IntersectionObserver' in window){
       var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){carica(0);io.disconnect();}})},{rootMargin:'600px'});
       io.observe(b);
@@ -1544,6 +1556,11 @@ var EVENTO={
 (function(){
   var html=document.documentElement,box=document.getElementById('l3d');
   var vids=[].slice.call(document.querySelectorAll('video'));
+  /* P 34 peso (02/12): il video della gift card si scarica solo quando la sezione è a meno di 600 px dallo schermo */
+  [].slice.call(document.querySelectorAll('video[data-src]')).forEach(function(v){
+    var su=function(){if(!v.getAttribute('src')){v.src=v.getAttribute('data-src');try{v.load();}catch(e){}}};
+    if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){o.disconnect();su();video();}},{rootMargin:'600px 0px'});o.observe(v);}else su();
+  });
   function video(){vids.forEach(function(v){var r=v.getBoundingClientRect(),vis=r.bottom>0&&r.top<innerHeight&&r.width>0&&!html.classList.contains('l3d-su')&&!document.hidden;if(vis){if(v.paused&&v.autoplay){var p=v.play();if(p&&p.catch)p.catch(function(){});}}else if(!v.paused)v.pause();});}
   if(box&&'MutationObserver' in window){new MutationObserver(function(){html.classList.toggle('l3d-su',box.classList.contains('aperto'));video();}).observe(box,{attributes:true,attributeFilter:['class']});}
   if('IntersectionObserver' in window){
