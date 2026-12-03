@@ -863,14 +863,14 @@ header nav a:hover,header nav a:focus-visible,header nav a:active,header nav a.q
 }
 @keyframes p35-raggi{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.hero::after{animation:none}}
-/* P 35: la frase sotto «Zitto e mangia!» come le etichette dei post Big Mama: fucsia sopra, nera sotto, inclinate */
-.p35-frase{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
-.p35-frase .pt{display:inline-block;width:auto;font-size:clamp(19px,5.2vw,26px);line-height:1.1;padding:.22em .75em .3em;box-shadow:0 6px 14px rgba(0,0,0,.18)}
-.p35-frase .pt.f{background:var(--fucsia);color:#fff;transform:rotate(-3deg)}
-.p35-frase .pt.dx{background:var(--nero);color:#fff;font-size:clamp(16px,4.2vw,21px);transform:rotate(2deg);margin-left:10px}
-.hm-nonnaP .p35-frase{align-items:center}
-.hm-nonnaP .p35-frase .pt.dx{margin-left:0}
-@media (min-width:700px){.hero .p35-frase{margin:4px 0 22px}.hero .p35-frase .pt.f{font-size:27px}.hero .p35-frase .pt.dx{font-size:21px}}
+/* P 35: la frase sotto «Zitto e mangia!»: fucsia con contorno nero come i titoli dei post, sotto testo nero semplice; niente fasce */
+.p35-frase{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.p35-frase .pt{all:unset;display:block}
+.p35-frase .pt.f{font-family:var(--titoli);font-weight:900;font-variation-settings:"SOFT" 100;font-size:clamp(21px,6vw,25px);line-height:1.1;color:var(--fucsia);white-space:nowrap;
+  -webkit-text-stroke:.2em var(--nero);paint-order:stroke fill;text-shadow:.07em .09em 0 var(--nero);letter-spacing:.01em}
+.p35-frase .pt.dx{font-family:var(--titoli);font-weight:900;font-variation-settings:"SOFT" 100;font-size:clamp(16px,4.3vw,19px);line-height:1.3;color:var(--nero)}
+.hm-nonnaP .p35-frase{align-items:center;text-align:center}
+@media (min-width:700px){.hero .p35-frase{margin:6px 0 22px}.hero .p35-frase .pt.f{font-size:36px}.hero .p35-frase .pt.dx{font-size:19px}}
 </style>
 </head>
 <body>
