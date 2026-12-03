@@ -855,6 +855,22 @@ header nav a:hover,header nav a:focus-visible,header nav a:active,header nav a.q
 .bollino b{color:var(--giallo)}
 .passi b,.ricetta li::before{background:var(--fucsia);color:#fff}
 .giro .barre i::after{background:var(--fucsia)}
+/* P 35: anche sul computer i raggi che girano piano, dietro a tutto e centrati sulla foto (come sul telefono) */
+@media (min-width:700px){
+  .hero::after{content:"";position:absolute;left:73%;top:50%;width:1200px;aspect-ratio:1;margin:-600px 0 0 -600px;z-index:0;border-radius:50%;
+    background:repeating-conic-gradient(#FFE758 0 9deg,transparent 9deg 18deg);-webkit-mask-image:radial-gradient(closest-side,#000 30%,transparent 92%);mask-image:radial-gradient(closest-side,#000 30%,transparent 92%);
+    animation:p35-raggi 80s linear infinite;pointer-events:none}
+}
+@keyframes p35-raggi{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.hero::after{animation:none}}
+/* P 35: la frase sotto «Zitto e mangia!» come le etichette dei post Big Mama: fucsia sopra, nera sotto, inclinate */
+.p35-frase{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.p35-frase .pt{display:inline-block;width:auto;font-size:clamp(19px,5.2vw,26px);line-height:1.1;padding:.22em .75em .3em;box-shadow:0 6px 14px rgba(0,0,0,.18)}
+.p35-frase .pt.f{background:var(--fucsia);color:#fff;transform:rotate(-3deg)}
+.p35-frase .pt.dx{background:var(--nero);color:#fff;font-size:clamp(16px,4.2vw,21px);transform:rotate(2deg);margin-left:10px}
+.hm-nonnaP .p35-frase{align-items:center}
+.hm-nonnaP .p35-frase .pt.dx{margin-left:0}
+@media (min-width:700px){.hero .p35-frase{margin:4px 0 22px}.hero .p35-frase .pt.f{font-size:27px}.hero .p35-frase .pt.dx{font-size:21px}}
 </style>
 </head>
 <body>
@@ -888,7 +904,7 @@ header nav a:hover,header nav a:focus-visible,header nav a:active,header nav a.q
     <div class="nonna hm-nonnaG"><button type="button" id="nonnaM-btn" aria-label="Tocca la nonna: a ogni tocco fa una scena diversa"><img id="nonnaM-img" src="img/nonna-ferma-hd.webp" alt="" width="1120" height="1494"></button><span class="fumetto" id="nonnaM-fumetto" role="status"></span><span class="tocca" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M9 11V5a1.6 1.6 0 0 1 3.2 0v5.2l4.3.9a2.4 2.4 0 0 1 1.9 2.7l-.6 4a3 3 0 0 1-3 2.6h-3.2a3 3 0 0 1-2.3-1.1L6 15.2a1.5 1.5 0 0 1 2.2-2l.8.8"/></svg><b class="sr">Tocca la nonna</b></span></div>
     <h1 class="hm-h1"><img class="hm-titolo" src="img/zitto-e-mangia-natalia.webp" alt="Zitto e mangia!" width="1600" height="750" fetchpriority="high"></h1>
   </div>
-  <p class="hm-frase"><b>Cucina a prova di nonna.</b> <span>Burger, pizze e crocchè da urlo.</span></p>
+  <p class="hm-frase p35-frase"><b class="pt f">Cucina a prova di nonna.</b> <span class="pt dx">Burger, pizze e crocchè da urlo.</span></p>
   <div class="hm-cta"><div class="btns">
       <a class="btn gi" href="https://wa.me/393314649083?text=Ciao%20Big%20Mama!%20Vorrei%20ordinare%E2%80%A6"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7a11.4 11.4 0 0 1-4.4-3.9c-.3-.5-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>Ordina su WhatsApp</a>
       <a class="btn bi" href="tel:+390432465191">Prenota un tavolo</a>
@@ -898,7 +914,7 @@ header nav a:hover,header nav a:focus-visible,header nav a:active,header nav a.q
 <section class="hero pattern p-nero"><div class="wrap">
   <div>
     <h1 style="margin:0"><img class="titolo" src="img/zitto-e-mangia-natalia.webp" alt="Zitto e mangia!" width="1600" height="750" fetchpriority="high"></h1>
-    <p class="hero-frase"><b>Cucina a prova di nonna.</b> <span>Burger, pizze e crocchè da urlo.</span></p>
+    <p class="hero-frase p35-frase"><b class="pt f">Cucina a prova di nonna.</b> <span class="pt dx">Burger, pizze e crocchè da urlo.</span></p>
     <span class="stelle"><i aria-hidden="true">★★★★★</i> 4,6 su 5 · 341 recensioni Google</span><br><span class="ap-ora" data-aperto hidden><i aria-hidden="true"></i><span></span></span>
     <div class="btns">
       <a class="btn gi" href="https://wa.me/393314649083?text=Ciao%20Big%20Mama!%20Vorrei%20ordinare%E2%80%A6"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7a11.4 11.4 0 0 1-4.4-3.9c-.3-.5-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>Ordina su WhatsApp</a>
@@ -966,10 +982,10 @@ header nav a:hover,header nav a:focus-visible,header nav a:active,header nav a.q
     <h2 id="t-birre" class="t gino">Zitto e bevi!</h2>
     <p>Onesta, Saggia, Severa e Premurosa. No, non sono le zie. Sono le nostre 4 birre artigianali: tu scegli il piatto, all'abbinamento pensiamo noi.</p>
     <div class="lattine">
-      <button type="button" class="lattina" data-birra="onesta" aria-label="Onesta: guarda la lattina"><img src="img/lattine/p35-onesta-piccola.webp" alt="" width="125" height="320" loading="lazy"><span>Onesta</span></button>
-      <button type="button" class="lattina" data-birra="saggia" aria-label="Saggia: guarda la lattina"><img src="img/lattine/p35-saggia-piccola.webp" alt="" width="125" height="320" loading="lazy"><span>Saggia</span></button>
-      <button type="button" class="lattina" data-birra="severa" aria-label="Severa: guarda la lattina"><img src="img/lattine/p35-severa-piccola.webp" alt="" width="125" height="320" loading="lazy"><span>Severa</span></button>
-      <button type="button" class="lattina" data-birra="premurosa" aria-label="Premurosa: guarda la lattina"><img src="img/lattine/p35-premurosa-piccola.webp" alt="" width="125" height="320" loading="lazy"><span>Premurosa</span></button>
+      <button type="button" class="lattina" data-birra="onesta" aria-label="Onesta: guarda la lattina"><img src="img/lattine/p35-onesta-3d.webp" alt="" width="118" height="320" loading="lazy"><span>Onesta</span></button>
+      <button type="button" class="lattina" data-birra="saggia" aria-label="Saggia: guarda la lattina"><img src="img/lattine/p35-saggia-3d.webp" alt="" width="118" height="320" loading="lazy"><span>Saggia</span></button>
+      <button type="button" class="lattina" data-birra="severa" aria-label="Severa: guarda la lattina"><img src="img/lattine/p35-severa-3d.webp" alt="" width="118" height="320" loading="lazy"><span>Severa</span></button>
+      <button type="button" class="lattina" data-birra="premurosa" aria-label="Premurosa: guarda la lattina"><img src="img/lattine/p35-premurosa-3d.webp" alt="" width="118" height="320" loading="lazy"><span>Premurosa</span></button>
     </div>
     <p class="lattine-nota"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4"/></svg>Toccane una: la giri come vuoi.</p>
   </div>
@@ -1019,7 +1035,7 @@ header nav a:hover,header nav a:focus-visible,header nav a:active,header nav a.q
 <section id="chi-siamo" class="chi su-nero" aria-labelledby="t-chi"><div class="wrap dueco entra">
   <div class="cornice">
     <img class="grande" src="img/andrea-marco-5.webp" alt="Andrea e Marco, i titolari, sorridono nel locale con le luci accese, un drink e un piatto di dolci" width="1200" height="1500" loading="eager">
-    <div class="timbro" aria-hidden="true"><img src="img/p35-nonna-originale.svg" alt="" width="258" height="345" loading="lazy"></div>
+    <div class="timbro" aria-hidden="true"><img src="img/p35-nonna-originale.webp" alt="" width="516" height="690" loading="lazy"></div>
   </div>
   <div>
     <h2 id="t-chi" class="t">Come la nonna. <span class="g">Solo più Big.</span></h2>
