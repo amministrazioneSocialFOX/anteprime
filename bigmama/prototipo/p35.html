@@ -742,6 +742,102 @@ html{overflow-anchor:none} /* P 31: niente salti durante lo scorrimento */
 .saluto-nonna video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none} /* niente filtro sul video: su Safari lo rende sgranato */
 .saluto-nonna video.on{opacity:1}
 .saluto-nonna.va img{visibility:hidden}
+
+/* ===== P 35 (03/12, richieste di Big Mama): più pulito. Solo giallo, nero e bianco (fucsia al massimo in un dettaglio), niente contorni né ricalchi, bottoni con un'ombra morbida, niente zoom sulle foto ===== */
+:root{--ombra:0 8px 22px rgba(0,0,0,.16);--ombra-n:0 10px 26px rgba(0,0,0,.55)}
+/* titoli senza ricalco */
+.t,.t.gino,.saluto .t{-webkit-text-stroke:0;text-shadow:none}
+.t.gino{color:var(--giallo)}
+.hero .titolo,.hm-titolo,.hm-nonnaP .hm-titolo{filter:none!important}
+.chiaro .t,.chiaro .t .g{color:var(--nero)}
+/* bottoni: niente contorno, solo un'ombra tranquilla */
+.btn,.su-nero .btn,.hm .btn,header .btn{border:0;box-shadow:var(--ombra)}
+.su-nero .btn{box-shadow:var(--ombra-n)}
+.btn:hover,.su-nero .btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.24)}
+.btn:active,.hm .btn:active{transform:translateY(1px);box-shadow:0 3px 10px rgba(0,0,0,.2)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline-color:var(--nero)}
+.su-nero .btn:focus-visible,.su-nero a:focus-visible{outline-color:var(--giallo)}
+.modo a{box-shadow:none}
+/* foto e riquadri: niente bordo, angoli morbidi, ombra leggera */
+.cornice,.chi .cornice,.birre .cornice,.mosaico figure,.griglia-ig a,.mappa,.video,.rec,.modo,details,.foto4 figure,.ricetta,.gift .carte,.gift .carte .retro,.carta-vera img,.gift .carte .carta-vera img{border:0!important;box-shadow:var(--ombra)!important}
+.su-nero .cornice,.su-nero .mosaico figure,.su-nero .mappa{box-shadow:var(--ombra-n)!important}
+.chi .cornice img.grande,.birre .cornice > img{border-radius:24px}
+.hero .foto img.piatto{border:0;box-shadow:var(--ombra)}
+.ricetta::before{display:none}
+/* niente zoom sulle foto */
+.giro img,.giro img.on{animation:none!important;transform:none!important}
+.mosaico img,.griglia-ig img,.foto4 img{transition:none}
+.mosaico figure:hover img,.griglia-ig a:hover img,.foto4 figure:hover img{transform:none}
+@media (hover:hover) and (pointer:fine){
+  .mosaico figure:hover{transform:none;box-shadow:var(--ombra-n)!important}
+  .cornice:hover,.hero .foto:hover{transform:none}
+  .rec:hover{transform:none;box-shadow:var(--ombra)!important}
+}
+/* via ombre e contorni fucsia */
+.hero .nonna,.birre .nonna-beve,.gift .nonna-gift,.hm-nonnaG{filter:none!important}
+.hm-orbita img{filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))!important}
+.hm-orbita img.prossimo{filter:drop-shadow(0 6px 8px rgba(0,0,0,.25)) drop-shadow(0 0 12px rgba(255,255,255,.9))!important}
+.cibo-vola{filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))!important}
+.hm-orbita .o-tap i{border:0;box-shadow:var(--ombra);background:var(--nero);color:var(--giallo)}
+.hm-orbita .o-tap i::before{border-color:var(--nero)}
+.pt{box-shadow:none}
+.pt.f{background:var(--nero)}
+.passi b{box-shadow:none}
+.tocca{background:var(--nero);color:var(--giallo);border:0;box-shadow:var(--ombra)}
+.fumetto{border:0;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.bollino{background:var(--nero);color:#fff;border:0;box-shadow:var(--ombra)}
+.social a{background:var(--giallo);color:var(--nero);border:0}
+.social a:hover{background:#fff}
+.l3d-scheda,.popup .scheda{border:0;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+/* barra in alto: gialla come la prima parte, senza riga nera; le voci si accendono in una capsula nera */
+header{border-bottom:0;box-shadow:0 2px 14px rgba(0,0,0,.08)}
+header nav a::before{background:var(--nero)!important;border-radius:999px;inset:0}
+header nav a:hover,header nav a:focus-visible,header nav a:active,header nav a.qui{color:var(--giallo)}
+header .btn{box-shadow:none}
+/* PRIMA PARTE GIALLA (computer e telefono) */
+.hero,.hm-nonnaP{background:var(--giallo)!important;color:var(--nero)}
+.hm-nonnaP::before{display:none}
+.hero-frase,.hero-frase b,.hm-nonnaP .hm-frase,.hm-nonnaP .hm-frase b{color:var(--nero)}
+.hero .stelle i,.hm .stelle i{color:var(--nero)}
+.hero .btn.gi,.hm .btn.gi{background:var(--nero);color:var(--giallo)}
+.hero .btn.bi,.hm .btn.bi{background:#fff;color:var(--nero)}
+.info-riga span{border-color:rgba(21,21,21,.22)}
+.info-riga svg{color:var(--nero)}
+.hero .ap-ora,.hm .ap-ora{border-color:rgba(21,21,21,.18);background:rgba(255,255,255,.55);color:var(--nero)}
+/* sfondi: giallo, nero, bianco a turno */
+.modi,.recensioni,.insta{background:var(--giallo);color:var(--nero)}
+.gift,.faq,.saluto{background:#fff;color:var(--nero)}
+.recensioni .rec i{color:var(--nero)}
+.saluto{border-top:0}
+.saluto p{color:var(--nero)}
+.saluto-nonna img{filter:none}
+footer{border-top:0}
+.barra{border-top:0;box-shadow:0 -4px 18px rgba(0,0,0,.12)}
+.gift .carte{background:var(--giallo)}
+.gift .carte::before{display:none}
+.gift .carte::after{background:#fff;border:0}
+.gift .carte .retro{background:var(--nero)}
+.gift .carte .retro::before{background:repeating-conic-gradient(#222 0 9deg,transparent 9deg 18deg)}
+/* motivo di sfondo semplice: solo gli occhiali della nonna, radi e leggeri */
+.pattern::before{background:url(img/p35-motivo.svg) center/150px auto repeat;opacity:1}
+.su-nero.pattern::before{background-image:url(img/p35-motivo-chiaro.svg)}
+/* il menù apre la pagina: foto della tavolata accanto al titolo, poi i piatti */
+.menu-apre{display:grid;gap:28px;align-items:center}
+.menu-apre .cornice img{aspect-ratio:4/5}
+.menu-apre p{max-width:52ch}
+@media (min-width:700px){.menu-apre{grid-template-columns:minmax(0,.85fr) 1fr;gap:56px}.menu-apre .cornice{width:min(100%,calc((100vh - 190px)*.8));justify-self:center}}
+/* P 35: la lattina vera su fondo chiaro e pulito (niente raggi, niente bollo) */
+.l3d-palco{background:#F3F3F3!important;border:0}
+.l3d-raggi,.l3d-motivo,.l3d-bollo{display:none}
+.l3d-scena{cursor:default;touch-action:auto}
+.l3d-scena img{padding:22px 0 30px;filter:drop-shadow(0 14px 14px rgba(0,0,0,.22))}
+.l3d-aiuto:empty{display:none}
+.lattine-nota[hidden]{display:none}
+.lattina img{max-width:84px}
+/* P 35: tondo con la nonnina ORIGINALE (disegno del logo, senza contorno bianco) su nero, niente bordo */
+.timbro{background:var(--nero)!important;border:0!important;box-shadow:var(--ombra-n)!important}
+.timbro img{height:80%!important;top:54%!important}
+.popup .pill.f{background:var(--giallo);color:var(--nero)}
 </style>
 </head>
 <body>
@@ -756,7 +852,6 @@ html{overflow-anchor:none} /* P 31: niente salti durante lo scorrimento */
   [].slice.call(document.images).forEach(function(im){if(im.complete&&im.naturalWidth===0&&im.getAttribute('src')&&!im.getAttribute('loading'))riprova(im);});
 })();
 </script>
-
 
 <header><div class="wrap">
   <a class="logo" href="#" aria-label="Big Mama, torna su"><img src="img/logo-bigmama-2026.webp" alt="Big Mama" width="840" height="528"></a>
@@ -783,7 +878,7 @@ html{overflow-anchor:none} /* P 31: niente salti durante lo scorrimento */
     </div><div class="hm-stelle"><span class="stelle"><i aria-hidden="true">★★★★★</i> 4,6 su 5 · 341 recensioni Google</span><span class="ap-ora" data-aperto hidden><i aria-hidden="true"></i><span></span></span></div></div>
 </section>
 
-<section class="hero su-nero pattern"><div class="wrap">
+<section class="hero pattern"><div class="wrap">
   <div>
     <h1 style="margin:0"><img class="titolo" src="img/zitto-e-mangia-natalia.webp" alt="Zitto e mangia!" width="1600" height="750" fetchpriority="high"></h1>
     <p class="hero-frase"><b>Cucina a prova di nonna.</b> <span>Burger, pizze e crocchè da urlo.</span></p>
@@ -814,33 +909,15 @@ html{overflow-anchor:none} /* P 31: niente salti durante lo scorrimento */
   </div>
 </div></section>
 
-<section class="tavola pattern"><div class="wrap dueco entra">
-  <div class="cornice"><img src="img/locale-neon.webp" alt="Una tavolata che ride sotto la scritta al neon Zitto e mangia!" width="1080" height="1350" loading="lazy"></div>
-  <div>
-    <div class="pts"><span class="pt">BIG MAMA</span><span class="pt g dx">mette d'accordo tutti</span></div>
-    <h2 class="t">Qui non si discute. <span class="g">Si&nbsp;gusta.</span></h2>
-    <p>Al massimo si litiga per l’ultima crocchè.</p>
-    <p>Burger, pizze, veggie e insalatone: c'è posto per tutti.</p>
-    <div class="btns"><a class="btn bi" href="tel:+390432465191">Prenota un tavolo</a></div>
-  </div>
-</div></section>
-
-<section class="modi" aria-labelledby="t-modi"><div class="wrap entra">
-  <h2 id="t-modi" class="t su-chiaro">Come vuoi <span class="g" style="color:var(--fucsia)">mangiare?</span></h2>
-  <div class="tre">
-    <div class="modo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#FFDD00" stroke="#151515" stroke-width="3"/><path d="M15 13v10a4 4 0 0 0 4 4v9M19 13v8M23 13v10a4 4 0 0 1-4 4M31 13c-3 3-3 10 0 13v10" fill="none" stroke="#151515" stroke-width="3" stroke-linecap="round"/></svg><h3>Da noi</h3><p>Il tavolo te lo teniamo noi.</p><a href="tel:+390432465191">Chiama 0432 465191</a></div>
-    <div class="modo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#D62A7E" stroke="#151515" stroke-width="3"/><path d="M15 19h18l-2 16H17zM19 19v-3a5 5 0 0 1 10 0v3" fill="#fff" stroke="#151515" stroke-width="3" stroke-linejoin="round"/></svg><h3>Asporto</h3><p>Scrivi, passi, porti a casa.</p><a href="https://wa.me/393314649083?text=Ciao%20Big%20Mama!%20Vorrei%20ordinare%20da%20asporto">Scrivi su WhatsApp</a></div>
-    <div class="modo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#151515" stroke="#151515" stroke-width="3"/><circle cx="16" cy="31" r="4" fill="#FFDD00"/><circle cx="33" cy="31" r="4" fill="#FFDD00"/><path d="M12 27h10l4-8h6l3 8M26 19h-5" fill="none" stroke="#FFDD00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>A casa tua</h3><p>Resti sul divano. Arriva caldo.</p><a href="https://wa.me/393314649083?text=Ciao%20Big%20Mama!%20Vorrei%20la%20consegna%20a%20casa">Scrivi su WhatsApp</a></div>
-  </div>
-  <p class="orari">Da lunedì a sabato · pranzo 12:00–14:30 · cena 18:00–22:30 · domenica chiusi</p>
-</div></section>
 
 <section id="menu" class="menu su-nero" aria-labelledby="t-menu"><div class="wrap entra">
-  <div class="menu-testo">
+  <div class="menu-apre">
+    <div class="cornice"><img src="img/locale-neon.webp" alt="Una tavolata che ride sotto la scritta al neon Zitto e mangia!" width="1080" height="1350" loading="lazy"></div>
     <div>
+      <div class="pts"><span class="pt g">BIG MAMA</span><span class="pt dx">mette d'accordo tutti</span></div>
       <p class="occhiello">Non avevi fame?</p>
       <h2 id="t-menu" class="t">Scorri pure. <span class="g">Poi non dire</span> che non ti avevamo avvisato.</h2>
-      <p>Burger con Montasio DOP, pizze, crocchè fatte a mano e dolci fatti da noi. Il menù completo è nel tasto qui sotto.</p>
+      <p>Burger con Montasio DOP, pizze, crocchè fatte a mano e dolci fatti da noi. Al massimo si litiga per l’ultima crocchè.</p>
       <div class="btns"><a class="btn gi" href="menu.pdf" target="_blank" rel="noopener">Sfoglia il menù</a><a class="btn bi" href="https://wa.me/393314649083?text=Ciao%20Big%20Mama!%20Vorrei%20ordinare%E2%80%A6">Ordina su WhatsApp</a></div>
     </div>
   </div>
@@ -849,10 +926,20 @@ html{overflow-anchor:none} /* P 31: niente salti durante lo scorrimento */
     <figure><img src="img/pizza-morso.webp" alt="Una ragazza addenta una pizza" width="787" height="1400" loading="lazy"><figcaption><span class="pt">Pizza, ovvio</span></figcaption></figure>
     <figure><img src="img/crocche-ciotola.webp" alt="Crocchè di Nonna Lina nella ciotola gialla" width="787" height="840" loading="lazy"><figcaption><span class="pt f">Don't touch my crocchè</span></figcaption></figure>
     <figure class="alta"><img src="img/pistacchioso.webp" alt="Il Pistacchioso: pan brioche, crema al pistacchio e Kinder Bueno White" width="1120" height="1400" loading="lazy"><figcaption><span class="pt g">«No, il dolce no»</span></figcaption></figure>
-    <figure><img src="img/burger-crudo.webp" alt="Burger con crudo e burrata" width="1120" height="1400" loading="lazy"><figcaption><span class="pt">Buffalo Bill</span></figcaption></figure>
-    <figure><img src="img/pizza-olio.webp" alt="Olio a filo sulla pizza appena sfornata" width="1120" height="1400" loading="lazy"><figcaption><span class="pt g">Bufala Gialla</span></figcaption></figure>
-    <figure><img src="img/pizze.webp" alt="Due pizze appena sfornate" width="1120" height="1400" loading="lazy"><figcaption><span class="pt f">Due è meglio</span></figcaption></figure>
+    <figure><img src="img/hero/hero-imbocca.webp" alt="Una coppia si fa assaggiare a vicenda da Big Mama" width="1125" height="2000" loading="lazy"><figcaption><span class="pt">Assaggia il mio</span></figcaption></figure>
+    <figure><img src="img/hero/hero-morso.webp" alt="Una ragazza dà il primo morso al burger" width="1125" height="2000" loading="lazy"><figcaption><span class="pt g">Primo morso</span></figcaption></figure>
+    <figure><img src="img/hero/hero-formaggio.webp" alt="Burger con il formaggio che cola, addentato" width="1125" height="2000" loading="lazy"><figcaption><span class="pt f">Filante</span></figcaption></figure>
   </div>
+</div></section>
+
+<section class="modi chiaro" aria-labelledby="t-modi"><div class="wrap entra">
+  <h2 id="t-modi" class="t su-chiaro">Come vuoi <span class="g">mangiare?</span></h2>
+  <div class="tre">
+    <div class="modo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#FFDD00" stroke="#151515" stroke-width="3"/><path d="M15 13v10a4 4 0 0 0 4 4v9M19 13v8M23 13v10a4 4 0 0 1-4 4M31 13c-3 3-3 10 0 13v10" fill="none" stroke="#151515" stroke-width="3" stroke-linecap="round"/></svg><h3>Da noi</h3><p>Il tavolo te lo teniamo noi.</p><a href="tel:+390432465191">Chiama 0432 465191</a></div>
+    <div class="modo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#D62A7E" stroke="#151515" stroke-width="3"/><path d="M15 19h18l-2 16H17zM19 19v-3a5 5 0 0 1 10 0v3" fill="#fff" stroke="#151515" stroke-width="3" stroke-linejoin="round"/></svg><h3>Asporto</h3><p>Scrivi, passi, porti a casa.</p><a href="https://wa.me/393314649083?text=Ciao%20Big%20Mama!%20Vorrei%20ordinare%20da%20asporto">Scrivi su WhatsApp</a></div>
+    <div class="modo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#151515" stroke="#151515" stroke-width="3"/><circle cx="16" cy="31" r="4" fill="#FFDD00"/><circle cx="33" cy="31" r="4" fill="#FFDD00"/><path d="M12 27h10l4-8h6l3 8M26 19h-5" fill="none" stroke="#FFDD00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>A casa tua</h3><p>Resti sul divano. Arriva caldo.</p><a href="https://wa.me/393314649083?text=Ciao%20Big%20Mama!%20Vorrei%20la%20consegna%20a%20casa">Scrivi su WhatsApp</a></div>
+  </div>
+  <p class="orari">Da lunedì a sabato · pranzo 12:00–14:30 · cena 18:00–22:30 · domenica chiusi</p>
 </div></section>
 
 <section class="birre su-nero" aria-labelledby="t-birre"><div class="wrap dueco entra">
@@ -862,16 +949,16 @@ html{overflow-anchor:none} /* P 31: niente salti durante lo scorrimento */
     <h2 id="t-birre" class="t gino">Zitto e bevi!</h2>
     <p>Onesta, Saggia, Severa e Premurosa. No, non sono le zie. Sono le nostre 4 birre artigianali: tu scegli il piatto, all'abbinamento pensiamo noi.</p>
     <div class="lattine">
-      <button type="button" class="lattina" data-birra="onesta" aria-label="Onesta: guarda la lattina in 3D"><img src="img/birra-onesta.png" alt="" width="249" height="450" loading="lazy"><span>Onesta</span></button>
-      <button type="button" class="lattina" data-birra="saggia" aria-label="Saggia: guarda la lattina in 3D"><img src="img/birra-saggia.png" alt="" width="249" height="450" loading="lazy"><span>Saggia</span></button>
-      <button type="button" class="lattina" data-birra="severa" aria-label="Severa: guarda la lattina in 3D"><img src="img/birra-severa.png" alt="" width="249" height="450" loading="lazy"><span>Severa</span></button>
-      <button type="button" class="lattina" data-birra="premurosa" aria-label="Premurosa: guarda la lattina in 3D"><img src="img/birra-premurosa.png" alt="" width="249" height="450" loading="lazy"><span>Premurosa</span></button>
+      <button type="button" class="lattina" data-birra="onesta" aria-label="Onesta: guarda la lattina"><img src="img/lattine/p35-onesta-piccola.webp" alt="" width="125" height="320" loading="lazy"><span>Onesta</span></button>
+      <button type="button" class="lattina" data-birra="saggia" aria-label="Saggia: guarda la lattina"><img src="img/lattine/p35-saggia-piccola.webp" alt="" width="125" height="320" loading="lazy"><span>Saggia</span></button>
+      <button type="button" class="lattina" data-birra="severa" aria-label="Severa: guarda la lattina"><img src="img/lattine/p35-severa-piccola.webp" alt="" width="125" height="320" loading="lazy"><span>Severa</span></button>
+      <button type="button" class="lattina" data-birra="premurosa" aria-label="Premurosa: guarda la lattina"><img src="img/lattine/p35-premurosa-piccola.webp" alt="" width="125" height="320" loading="lazy"><span>Premurosa</span></button>
     </div>
-    <p class="lattine-nota"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4"/></svg>Toccane una: la giri come vuoi.</p>
+    <p class="lattine-nota" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4"/></svg>Toccane una: la giri come vuoi.</p>
   </div>
 </div></section>
 
-<section class="gift pattern" aria-labelledby="t-gift"><div class="wrap dueco entra">
+<section class="gift chiaro" aria-labelledby="t-gift"><div class="wrap dueco entra">
   <div class="video">
     <video id="vid-gift" data-src="img/giftcard.mp4" poster="img/giftcard-poster.jpg" autoplay muted loop playsinline preload="none" aria-label="Video: la gift card di Big Mama spiegata al bancone"></video>
     <div class="comandi">
@@ -903,7 +990,7 @@ html{overflow-anchor:none} /* P 31: niente salti durante lo scorrimento */
   </div>
 </div></section>
 
-<section class="recensioni pattern" aria-labelledby="t-rec"><div class="wrap entra">
+<section class="recensioni chiaro" aria-labelledby="t-rec"><div class="wrap entra">
   <h2 id="t-rec" class="t">4,6 su 5. <span class="g">Lo dicono loro.</span></h2>
   <div class="tre">
     <div class="rec"><i aria-hidden="true">★★★★★</i>«L'hamburger era a dir poco fantastico, uno dei migliori che abbia mai mangiato.»<small>G. · Local Guide · Google</small></div>
@@ -915,7 +1002,7 @@ html{overflow-anchor:none} /* P 31: niente salti durante lo scorrimento */
 <section id="chi-siamo" class="chi su-nero" aria-labelledby="t-chi"><div class="wrap dueco entra">
   <div class="cornice">
     <img class="grande" src="img/andrea-marco-5.webp" alt="Andrea e Marco, i titolari, sorridono nel locale con le luci accese, un drink e un piatto di dolci" width="1200" height="1500" loading="eager">
-    <div class="timbro" aria-hidden="true"><img src="img/nonna-tondo-intera.webp" alt="" width="467" height="600" loading="lazy"></div>
+    <div class="timbro" aria-hidden="true"><img src="img/p35-nonna-originale.svg" alt="" width="258" height="345" loading="lazy"></div>
   </div>
   <div>
     <h2 id="t-chi" class="t">Come la nonna. <span class="g">Solo più Big.</span></h2>
@@ -933,16 +1020,17 @@ html{overflow-anchor:none} /* P 31: niente salti durante lo scorrimento */
   </div>
 </div></section>
 
-<section class="faq" aria-labelledby="t-faq"><div class="wrap entra">
-  <h2 id="t-faq" class="t su-chiaro">Domande? <br class="tel"><span class="g" style="color:var(--fucsia)">Zitto e leggi.</span></h2>
+<section class="faq chiaro" aria-labelledby="t-faq"><div class="wrap entra">
+  <h2 id="t-faq" class="t su-chiaro">Domande? <br class="tel"><span class="g">Zitto e leggi.</span></h2>
   <details><summary>C'è qualcosa per chi non mangia carne?</summary><p>Sì: burger veggie, pizze e insalatone.</p></details>
   <details><summary>Ho un'allergia, come faccio?</summary><p>Dillo quando ordini: gli allergeni sono sul menù e ti aiutiamo a scegliere.</p></details>
+  <details><summary>Avete piatti senza glutine?</summary><p>No, e preferiamo dirtelo chiaro. Da noi la farina vola ovunque: pane, pizza, panature. Se sei celiaco non possiamo garantirti niente, e con la salute la nonna non scherza. Da bere però qualcosa c’è: Severa e Premurosa sono birre senza glutine.</p></details>
   <details><summary>Fate asporto e consegna?</summary><p>Sì, tutti e due. Scrivici su WhatsApp al 331 464 9083: ti diciamo subito tempi e consegna.</p></details>
   <details><summary>C'è parcheggio?</summary><p>Sì, il parcheggio c'è ed è accessibile. Arrivi, parcheggi e pensi solo a mangiare.</p></details>
   <details><summary>Venite in gruppo o con l'azienda?</summary><p>Perfetto. Chiamaci allo 0432 465191 e organizziamo noi.</p></details>
 </div></section>
 
-<section class="insta pattern" aria-labelledby="t-ig"><div class="wrap entra">
+<section class="insta chiaro pattern" aria-labelledby="t-ig"><div class="wrap entra">
   <div class="insta-top">
     <div><div class="pts"><span class="pt">@bigmamaburger_official</span></div><h2 id="t-ig" class="t">Seguici. <span class="g">Ogni settimana</span> una novità.</h2></div>
     <a class="btn bi" href="https://www.instagram.com/bigmamaburger_official/" target="_blank" rel="noopener">Apri Instagram</a>
@@ -977,7 +1065,7 @@ html{overflow-anchor:none} /* P 31: niente salti durante lo scorrimento */
   <div class="mappa"><iframe title="Mappa: Big Mama, Via Enrico Fermi 66, Feletto Umberto" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Big+Mama+Burger,+Via+Enrico+Fermi+66,+Feletto+Umberto&output=embed"></iframe></div>
 </div></section>
 
-<section class="saluto pattern" aria-label="Ciao da Nonna Lina"><div class="wrap">
+<section class="saluto chiaro" aria-label="Ciao da Nonna Lina"><div class="wrap">
   <h2 class="t vivo">Zitto e… <span class="g">ci vediamo a tavola!</span></h2>
   <p>Nonna Lina ti aspetta: lun–sab, pranzo e cena.</p>
   <button type="button" class="saluto-nonna" aria-label="Fai salutare la nonna"><img src="img/nonna-ferma-hd.webp" data-scena="img/nonna-saluta-l.webp" alt="Nonna Lina che saluta con la mano" width="520" height="693" loading="lazy"></button>
@@ -986,7 +1074,7 @@ html{overflow-anchor:none} /* P 31: niente salti durante lo scorrimento */
 
 <footer><div class="wrap">
   Food Brand di Delli Santi Andrea &amp; Tikulin Marco S.n.c. · P.IVA 03072300308 · Privacy · Cookie (iubenda)
-  <div class="avviso">Prototipo P 35 · 01/12/2026 · anteprima SocialFOX, non è ancora il sito vero</div>
+  <div class="avviso">Prototipo P 35 · 03/12/2026 · anteprima SocialFOX, non è ancora il sito vero</div>
 </div>
 <div class="firma">Made with love by SocialFOX <span aria-hidden="true">🦊</span></div>
 </footer>
@@ -1175,7 +1263,7 @@ var EVENTO={
     <div class="l3d-palco" id="l3d-palco"><div class="l3d-raggi" aria-hidden="true"></div><div class="l3d-motivo" aria-hidden="true"></div><div class="l3d-bollo" aria-hidden="true"></div><div class="l3d-scena" id="l3d-scena"></div></div>
     <h2 class="l3d-nome" id="l3d-nome"></h2>
     <p class="l3d-tipo" id="l3d-tipo"></p>
-    <p class="l3d-aiuto" id="l3d-aiuto">Trascina per girarla</p>
+    <p class="l3d-aiuto" id="l3d-aiuto"></p>
     <div class="l3d-giro">
       <button type="button" id="l3d-prima" aria-label="Birra precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <span class="l3d-punti" id="l3d-punti" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
@@ -1343,13 +1431,13 @@ var EVENTO={
       /* prepara anche le altre, così il cambio è immediato */
       setTimeout(function(){if(aperto)BIRRE.forEach(etichetta);},600);
     }else{
-      scena.innerHTML='';var im=document.createElement('img');im.src='img/birra-'+b.id+'.png';im.alt='Lattina '+b.nome;scena.appendChild(im);
+      scena.innerHTML='';var im=document.createElement('img');im.src='img/lattine/p35-'+b.id+'.webp';im.alt='Lattina '+b.nome;scena.appendChild(im);
       document.getElementById('l3d-aiuto').textContent='';
     }
   }
   function apri(i,da){
     daDove=da||null;aperto=true;box.classList.add('aperto');document.documentElement.style.overflow='hidden';
-    if(gl===undefined){if(avviaGL())scena.appendChild(canvas);else gl=null;}
+    gl=null; /* P 35: niente lattina disegnata in 3D, si vede la foto vera della lattina (Drive cliente, LOGO MODIFICATO/foto) */
     mostra(i);box.querySelector('.l3d-chiudi').focus();
     if(gl&&!raf){tPrima=0;raf=requestAnimationFrame(disegna);}
   }
