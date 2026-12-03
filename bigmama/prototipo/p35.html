@@ -745,11 +745,8 @@ html{overflow-anchor:none} /* P 31: niente salti durante lo scorrimento */
 
 /* ===== P 35 (03/12, richieste di Big Mama): più pulito. Solo giallo, nero e bianco (fucsia al massimo in un dettaglio), niente contorni né ricalchi, bottoni con un'ombra morbida, niente zoom sulle foto ===== */
 :root{--ombra:0 8px 22px rgba(0,0,0,.16);--ombra-n:0 10px 26px rgba(0,0,0,.55)}
-/* titoli senza ricalco */
-.t,.t.gino,.saluto .t{-webkit-text-stroke:0;text-shadow:none}
-.t.gino{color:var(--giallo)}
+/* titoli: resta il bordo nero dei post Big Mama (via solo il ricalco fucsia) */
 .hero .titolo,.hm-titolo,.hm-nonnaP .hm-titolo{filter:none!important}
-.chiaro .t,.chiaro .t .g{color:var(--nero)}
 /* bottoni: niente contorno, solo un'ombra tranquilla */
 .btn,.su-nero .btn,.hm .btn,header .btn{border:0;box-shadow:var(--ombra)}
 .su-nero .btn{box-shadow:var(--ombra-n)}
@@ -781,7 +778,6 @@ html{overflow-anchor:none} /* P 31: niente salti durante lo scorrimento */
 .hm-orbita .o-tap i{border:0;box-shadow:var(--ombra);background:var(--nero);color:var(--giallo)}
 .hm-orbita .o-tap i::before{border-color:var(--nero)}
 .pt{box-shadow:none}
-.pt.f{background:var(--nero)}
 .passi b{box-shadow:none}
 .tocca{background:var(--nero);color:var(--giallo);border:0;box-shadow:var(--ombra)}
 .fumetto{border:0;box-shadow:0 8px 20px rgba(0,0,0,.22)}
@@ -807,9 +803,9 @@ header .btn{box-shadow:none}
 /* sfondi: giallo, nero, bianco a turno */
 .gift,.saluto{background:var(--giallo);color:var(--nero)}
 .modi,.faq{background:#fff;color:var(--nero)}
-.recensioni,.insta{background:var(--fucsia);color:#fff}
+.recensioni{background:var(--nero);color:#fff}
+.insta{background:var(--giallo);color:var(--nero)}
 .recensioni .rec i{color:var(--fucsia)}
-.recensioni .t,.insta .t{color:#fff}.recensioni .t .g,.insta .t .g{color:var(--giallo)}
 .su-fucsia .btn{box-shadow:0 8px 22px rgba(0,0,0,.25)}
 footer{background:var(--nero);color:#fff}
 .saluto{border-top:0}
@@ -837,6 +833,28 @@ footer{border-top:0}
 .timbro{background:var(--nero)!important;border:0!important;box-shadow:var(--ombra-n)!important}
 .timbro img{height:80%!important;top:54%!important}
 .popup .pill.f{background:var(--giallo);color:var(--nero)}
+/* ===== P 35 come i caroselli Big Mama (PED 2026): titoli con contorno nero sottile e ombra morbida; su giallo e bianco titoli neri; il fucsia vive nelle etichette inclinate ===== */
+.t{-webkit-text-stroke:.09em var(--nero);text-shadow:0 .05em .14em rgba(0,0,0,.45)}
+.t.gino{-webkit-text-stroke:.09em var(--giallo);text-shadow:none}
+.chiaro .t,.hero .t,.su-giallo .t{color:var(--nero);-webkit-text-stroke:0;text-shadow:none}
+.chiaro .t .g{color:var(--fucsia)}
+.saluto .t{color:var(--nero);-webkit-text-stroke:0;text-shadow:none}
+.saluto .t .g{color:var(--fucsia)}
+.pts .pt:first-child{background:var(--fucsia);color:#fff}
+.pill{background:var(--fucsia);color:#fff}
+.insta .pts .pt{background:var(--fucsia);color:#fff}
+.mosaico .pt{box-shadow:0 4px 12px rgba(0,0,0,.3)}
+/* P 35: dettagli fucsia pieni (mai contorni): Toccami, manina, numeri, voce del menù accesa, bollino */
+.tocca,.hm-nonnaP .nonna .tocca{background:var(--fucsia)!important;color:#fff!important;border:0!important;box-shadow:0 6px 14px rgba(0,0,0,.25)!important}
+.hm-nonnaP .nonna .tocca::after{border-color:var(--fucsia)!important}
+.hm-orbita .o-tap i{background:var(--fucsia);color:#fff}
+.hm-orbita .o-tap i::before{border-color:var(--fucsia)}
+header nav a::before{background:var(--fucsia)!important}
+header nav a:hover,header nav a:focus-visible,header nav a:active,header nav a.qui{color:#fff}
+.bollino{background:var(--fucsia)}
+.bollino b{color:var(--giallo)}
+.passi b,.ricetta li::before{background:var(--fucsia);color:#fff}
+.giro .barre i::after{background:var(--fucsia)}
 </style>
 </head>
 <body>
@@ -989,7 +1007,7 @@ footer{border-top:0}
   </div>
 </div></section>
 
-<section class="recensioni su-fucsia pattern" aria-labelledby="t-rec"><div class="wrap entra">
+<section class="recensioni su-nero pattern" aria-labelledby="t-rec"><div class="wrap entra">
   <h2 id="t-rec" class="t">4,6 su 5. <span class="g">Lo dicono loro.</span></h2>
   <div class="tre">
     <div class="rec"><i aria-hidden="true">★★★★★</i>«L'hamburger era a dir poco fantastico, uno dei migliori che abbia mai mangiato.»<small>G. · Local Guide · Google</small></div>
@@ -1029,7 +1047,7 @@ footer{border-top:0}
   <details><summary>Venite in gruppo o con l'azienda?</summary><p>Perfetto. Chiamaci allo 0432 465191 e organizziamo noi.</p></details>
 </div></section>
 
-<section class="insta su-fucsia pattern" aria-labelledby="t-ig"><div class="wrap entra">
+<section class="insta chiaro pattern p-nero" aria-labelledby="t-ig"><div class="wrap entra">
   <div class="insta-top">
     <div><div class="pts"><span class="pt">@bigmamaburger_official</span></div><h2 id="t-ig" class="t">Seguici. <span class="g">Ogni settimana</span> una novità.</h2></div>
     <a class="btn bi" href="https://www.instagram.com/bigmamaburger_official/" target="_blank" rel="noopener">Apri Instagram</a>
